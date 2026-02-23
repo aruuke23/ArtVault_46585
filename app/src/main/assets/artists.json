@@ -5,7 +5,7 @@
     "nationality": "Нидерланды",
     "birthYear": "1853",
     "deathYear": "1890",
-    "portraitUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Vincent_van_Gog_-_Self-Portrait_-_Google_Art_Project.jpg",
+    "portraitUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZJDKtKsCyiKFhRfdYlPsSKMbGle35r84Yjg&s",
     "description": "Нидерландский художник-постимпрессионист, чьи работы оказали огромное влияние на искусство XX века. За свою жизнь создал более 2000 произведений."
   },
   {
@@ -14,7 +14,7 @@
     "nationality": "Италия",
     "birthYear": "1452",
     "deathYear": "1519",
-    "portraitUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Leonardo_self.jpg",
+    "portraitUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2F-IalqL_7nBBtFK1i9_ym6U01l1Pxvdixw&s",
     "description": "Итальянский художник, скульптор, архитектор, учёный и изобретатель эпохи Возрождения. Один из величайших гениев в истории человечества."
   },
   {
@@ -23,7 +23,7 @@
     "nationality": "Нидерланды",
     "birthYear": "1606",
     "deathYear": "1669",
-    "portraitUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Rembrandt_self_portrait.jpg",
+    "portraitUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMjwgvuVNudwpBR_ZleJmgVOYe53pzzk2mIA&s",
     "description": "Величайший художник Золотого века Голландии, мастер светотени и психологического портрета."
   },
   {
@@ -32,7 +32,7 @@
     "nationality": "Франция",
     "birthYear": "1840",
     "deathYear": "1926",
-    "portraitUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Claude_Monet_1899_Nadar.jpg",
+    "portraitUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Autoportret_Claude_Monet.jpg",
     "description": "Французский живописец, один из основателей импрессионизма. Его картина «Впечатление. Восходящее солнце» дала название движению."
   },
   {
@@ -41,7 +41,7 @@
     "nationality": "Испания",
     "birthYear": "1881",
     "deathYear": "1973",
-    "portraitUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/Pablo_picasso_1.jpg",
+    "portraitUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvfAay9Ko1A1WF13TMNp4YDOwuisb7dGCMzQ&s",
     "description": "Испанский художник, скульптор, график, керамист и дизайнер. Основоположник кубизма, один из самых влиятельных художников XX века."
   },
   {
@@ -50,7 +50,7 @@
     "nationality": "Италия",
     "birthYear": "1475",
     "deathYear": "1564",
-    "portraitUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/Michelangelo_Daniele_da_Volterra.jpg",
+    "portraitUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6_ov55k-j1RTb51DsUOTY8nWZdBIkyc6Haw&s",
     "description": "Итальянский скульптор, живописец, архитектор и поэт эпохи Высокого Возрождения. Создатель статуи Давида и фресок Сикстинской капеллы."
   },
   {
@@ -59,7 +59,7 @@
     "nationality": "Норвегия",
     "birthYear": "1863",
     "deathYear": "1944",
-    "portraitUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Edvard_Munch_1921.jpg",
+    "portraitUrl": "https://losko.ru/wp-content/uploads/2021/04/losko.ru-portrett-av-edvard-munch-26-ar-gammel-e1618058407837.jpeg",
     "description": "Норвежский художник, чья картина «Крик» стала иконой экспрессионизма и символом экзистенциальной тревоги."
   },
   {
@@ -68,7 +68,115 @@
     "nationality": "Испания",
     "birthYear": "1904",
     "deathYear": "1989",
-    "portraitUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/Salvador_Dal%C3%AD_1939.jpg",
+    "portraitUrl": "https://artflashmagazine.ru/wp-content/uploads/2021/07/usy-v-vide-znaka-beskonechnosti.webp",
     "description": "Испанский художник-сюрреалист, известный своими сюрреалистическими и сновидческими образами, самая известная работа - «Постоянство памяти»."
+  },
+  {
+    "id": 9,
+    "name": "Густав Климт",
+    "nationality": "Австрия",
+    "birthYear": "1862",
+    "deathYear": "1918",
+    "portraitUrl": "https://www.belcantofund.com/upload/resize_cache/iblock/362/300_2000_1/3629bf76d0e70acceec951f2dc2358a0.jpg",
+    "description": "Австрийский художник-символист, один из ярчайших представителей венского модерна. Известен декоративным стилем и картиной «Поцелуй»."
+  },
+  {
+    "id": 10,
+    "name": "Ян Вермеер",
+    "nationality": "Нидерланды",
+    "birthYear": "1632",
+    "deathYear": "1675",
+    "portraitUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR02EdyDSJ6w90ZvPWm6Dq2F9jzV69IqxrGfQ&s",
+    "description": "Нидерландский художник Золотого века, мастер жанровой живописи и тонкой работы со светом. Автор картины «Девушка с жемчужной серёжкой»."
+  },
+  {
+    "id": 11,
+    "name": "Поль Сезанн",
+    "nationality": "Франция",
+    "birthYear": "1839",
+    "deathYear": "1906",
+    "portraitUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrNRZFxYU2GZauz90TS5GK2vS8o0-j6uNY-Q&s",
+    "description": "Французский художник-постимпрессионист, оказавший огромное влияние на развитие модернизма и кубизма."
+  },
+  {
+    "id": 12,
+    "name": "Анри Матисс",
+    "nationality": "Франция",
+    "birthYear": "1869",
+    "deathYear": "1954",
+    "portraitUrl": "https://altmansgallery.com/upload/resize_cache/iblock/e80/250_250_0/e800c6482ebd8c0518c1a94f317d1c78.jpg",
+    "description": "Французский художник, лидер фовизма, известный яркими цветами и декоративной выразительностью своих работ."
+  },
+  {
+    "id": 13,
+    "name": "Диего Веласкес",
+    "nationality": "Испания",
+    "birthYear": "1599",
+    "deathYear": "1660",
+    "portraitUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRC9DsLZ33Gv2cSbN5Q_tS4usR9MoJJqps6UA&s",
+    "description": "Испанский живописец эпохи барокко, придворный художник короля Филиппа IV, автор знаменитой картины «Менины»."
+  },
+  {
+    "id": 14,
+    "name": "Караваджо",
+    "nationality": "Италия",
+    "birthYear": "1571",
+    "deathYear": "1610",
+    "portraitUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Bild-Ottavio_Leoni%2C_Caravaggio.jpg",
+    "description": "Итальянский художник эпохи барокко, известный драматическим реализмом и контрастной светотенью."
+  },
+  {
+    "id": 15,
+    "name": "Джексон Поллок",
+    "nationality": "США",
+    "birthYear": "1912",
+    "deathYear": "1956",
+    "portraitUrl": "https://thesketchline.com/wp-content/uploads/2019/03/1-2.jpg",
+    "description": "Американский художник-абстракционист, представитель абстрактного экспрессионизма, известный техникой «дриппинга»."
+  },
+  {
+    "id": 16,
+    "name": "Фрида Кало",
+    "nationality": "Мексика",
+    "birthYear": "1907",
+    "deathYear": "1954",
+    "portraitUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Frida_Kahlo%2C_by_Guillermo_Kahlo_%28cropped%29.jpg",
+    "description": "Мексиканская художница, известная автопортретами и работами, отражающими личные переживания и мексиканскую культуру."
+  },
+  {
+    "id": 17,
+    "name": "Энди Уорхол",
+    "nationality": "США",
+    "birthYear": "1928",
+    "deathYear": "1987",
+    "portraitUrl": "https://artchive.ru/res/media/img/sx200/artist/cf3/422422@2x.jpg",
+    "description": "Американский художник, ключевая фигура поп-арта, известный изображениями массовой культуры и знаменитостей."
+  },
+  {
+    "id": 18,
+    "name": "Сандро Боттичелли",
+    "nationality": "Италия",
+    "birthYear": "1445",
+    "deathYear": "1510",
+    "portraitUrl": "https://artsdot.com/media/artworks/images/full/d7/53/d75341a7c7694a3598f199c502615009.JPG",
+    "description": "Итальянский художник эпохи раннего Возрождения, автор знаменитых картин «Рождение Венеры» и «Весна»."
+  },
+  {
+    "id": 19,
+    "name": "Эдгар Дега",
+    "nationality": "Франция",
+    "birthYear": "1834",
+    "deathYear": "1917",
+    "portraitUrl": "https://muzei-mira.com/templates/museum/images/artist/edgar-dega+.jpg",
+    "description": "Французский художник-импрессионист, известный картинами с балеринами и сценами повседневной жизни."
+  },
+  {
+    "id": 20,
+    "name": "Пьер Огюст Ренуар",
+    "nationality": "Франция",
+    "birthYear": "1841",
+    "deathYear": "1919",
+    "portraitUrl": "https://gallart.by/wp-content/uploads/images/gallery/Eurohudogniki/Renoir/VID/Renoir.jpg",
+    "description": "Французский живописец, один из ведущих представителей импрессионизма, известный яркими и живыми сценами отдыха и портретами."
   }
 ]

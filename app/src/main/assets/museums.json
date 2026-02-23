@@ -10,7 +10,7 @@
       "visitorsYear": 9000000,
       "foundedYear": 1793,
       "emoji": "🏛️",
-      "museumImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUu6EniXirbVrXYjOTzsRU2PcqKz9hdhzFbw&s"
+      "museumImageUrl": "https://cdn.radiosputnik.ru/images/07e4/02/13/1564963373_0:83:1600:983_1920x0_80_0_0_83da3eeca038b86e25eca194951072af.jpg"
     },
     {
       "id": 2,
@@ -22,7 +22,7 @@
       "visitorsYear": 5000000,
       "foundedYear": 1764,
       "emoji": "🏰",
-      "museumImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Borovikovsky_Lopukhina.jpg"
+      "museumImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6p8HRjL2gzdNm5ufmOmciwlQDtL1_nTNrRQ&s"
     },
     {
       "id": 3,
@@ -34,7 +34,7 @@
       "visitorsYear": 3000000,
       "foundedYear": 1929,
       "emoji": "🗽",
-      "museumImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+      "museumImageUrl": "https://i.archi.ru/i/891.jpg"
     },
     {
       "id": 4,
@@ -46,7 +46,7 @@
       "visitorsYear": 3000000,
       "foundedYear": 1819,
       "emoji": "🇪🇸",
-      "museumImageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Las_Meninas_01.jpg"
+      "museumImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFDQXep4NJ9yOvPgch0WrGkkKnSXzXTiT_ZQ&s"
     },
     {
       "id": 5,
@@ -58,7 +58,7 @@
       "visitorsYear": 5800000,
       "foundedYear": 2000,
       "emoji": "🎨",
-      "museumImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Claude_Monet%2C_The_Water_Lilies%2C_1916-19.jpg"
+      "museumImageUrl": "https://media.istockphoto.com/id/92031900/ru/%D1%84%D0%BE%D1%82%D0%BE/%D1%82%D0%B5%D0%B9%D1%82-%D0%BC%D0%BE%D0%B4%D0%B5%D1%80%D0%BD-%D0%BB%D0%BE%D0%BD%D0%B4%D0%BE%D0%BD-%D0%B0%D0%BD%D0%B3%D0%BB%D0%B8%D1%8F-%D0%B2%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%B1%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F-%D0%B5%D0%B2%D1%80%D0%BE%D0%BF%D0%B0.jpg?s=612x612&w=0&k=20&c=AeIru0aFFCEt_yBItbEVrhS8EMxK479qjD8GLY0YvXA="
     },
     {
       "id": 6,
@@ -70,7 +70,7 @@
       "visitorsYear": 4000000,
       "foundedYear": 1581,
       "emoji": "🇮🇹",
-      "museumImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg"
+      "museumImageUrl": "https://static.ticketbar.eu/_1320x1980_/florence/classificaties/museums/uffizi-gallery/uffizi_1680x770-1509110690-1509714795.jpg"
     },
     {
       "id": 7,
@@ -82,7 +82,7 @@
       "visitorsYear": 7000000,
       "foundedYear": 1870,
       "emoji": "🏛️",
-      "museumImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg"
+      "museumImageUrl": "https://armenpress.am/static/news/b/2018/03/924721.jpg"
     },
     {
       "id": 8,
@@ -94,7 +94,7 @@
       "visitorsYear": 6000000,
       "foundedYear": 1506,
       "emoji": "⛪",
-      "museumImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg"
+      "museumImageUrl": "https://static.tildacdn.com/tild6565-3362-4633-b665-376334646166/2.jpg"
     },
     {
       "id": 9,
@@ -106,7 +106,7 @@
       "visitorsYear": 2500000,
       "foundedYear": 1872,
       "emoji": "🎌",
-      "museumImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/National_Tokyo_ Museum.jpg"
+      "museumImageUrl": "https://pohcdn.com/sites/default/files/styles/paragraph__hero_banner__hb_image__1880bp/public/hero_banner/national-tokyo-museum_optimized.jpg"
     },
     {
       "id": 10,
@@ -118,7 +118,127 @@
       "visitorsYear": 1500000,
       "foundedYear": 1902,
       "emoji": "🔺",
-      "museumImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Tutankhamun_mask.jpg"
+      "museumImageUrl": "https://egyptra.pro/uploads/photo_library/photo_6822e9fc43a95.webp"
+    },
+    {
+      "id": 11,
+      "name": "Британский музей",
+      "city": "Лондон",
+      "country": "Великобритания",
+      "description": "Один из крупнейших музеев истории и культуры в мире.",
+      "artworksCount": 8000000,
+      "visitorsYear": 6000000,
+      "foundedYear": 1753,
+      "emoji": "🏛️",
+      "museumImageUrl": "https://pohcdn.com/sites/default/files/styles/paragraph__hero_banner__hb_image__1880bp/public/hero_banner/the-British-Museum.jpg"
+    },
+    {
+      "id": 12,
+      "name": "Музей Орсе",
+      "city": "Париж",
+      "country": "Франция",
+      "description": "Музей импрессионизма и постимпрессионизма в здании бывшего вокзала.",
+      "artworksCount": 3000,
+      "visitorsYear": 3600000,
+      "foundedYear": 1986,
+      "emoji": "🚉",
+      "museumImageUrl": "https://cdn.sortiraparis.com/images/80/83517/421527-visuel-paris-musee-d-orsay.jpg"
+    },
+    {
+      "id": 13,
+      "name": "Рейксмюсеум",
+      "city": "Амстердам",
+      "country": "Нидерланды",
+      "description": "Национальный музей Нидерландов с работами Рембрандта и Вермеера.",
+      "artworksCount": 1000000,
+      "visitorsYear": 2700000,
+      "foundedYear": 1800,
+      "emoji": "🇳🇱",
+      "museumImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTic-hugzGVHdjqtYSNhobYCoOIPRlTPXiAjg&s"
+    },
+    {
+      "id": 14,
+      "name": "Музей Гуггенхайма",
+      "city": "Нью-Йорк",
+      "country": "США",
+      "description": "Музей современного искусства с уникальной архитектурой.",
+      "artworksCount": 8000,
+      "visitorsYear": 1200000,
+      "foundedYear": 1939,
+      "emoji": "🌀",
+      "museumImageUrl": "https://putevye-istorii.ru/wp-content/uploads/2016/11/IMG_5501.jpg"
+    },
+    {
+      "id": 15,
+      "name": "Национальная галерея",
+      "city": "Лондон",
+      "country": "Великобритания",
+      "description": "Коллекция европейской живописи XIII–XIX веков.",
+      "artworksCount": 2300,
+      "visitorsYear": 6000000,
+      "foundedYear": 1824,
+      "emoji": "🖼️",
+      "museumImageUrl": "https://pohcdn.com/sites/default/files/styles/paragraph__hero_banner__hb_image__1880bp/public/hero_banner/National-Gallery.jpg"
+    },
+    {
+      "id": 16,
+      "name": "Центр Помпиду",
+      "city": "Париж",
+      "country": "Франция",
+      "description": "Центр современного искусства с необычной архитектурой.",
+      "artworksCount": 120000,
+      "visitorsYear": 3000000,
+      "foundedYear": 1977,
+      "emoji": "🟥",
+      "museumImageUrl": "https://turvopros.com/wp-content/uploads/2019/10/pompidu.jpg"
+    },
+    {
+      "id": 17,
+      "name": "Музей Акрополя",
+      "city": "Афины",
+      "country": "Греция",
+      "description": "Посвящён древнегреческому искусству и находкам Акрополя.",
+      "artworksCount": 4000,
+      "visitorsYear": 1500000,
+      "foundedYear": 2009,
+      "emoji": "🏺",
+      "museumImageUrl": "https://turskidki.ru/media/attractiondata/48/48img0.jpg"
+    },
+    {
+      "id": 18,
+      "name": "Музей королевы Софии",
+      "city": "Мадрид",
+      "country": "Испания",
+      "description": "Музей современного искусства с картиной «Герника» Пикассо.",
+      "artworksCount": 23000,
+      "visitorsYear": 3200000,
+      "foundedYear": 1992,
+      "emoji": "🇪🇸",
+      "museumImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgeOEKgi9tVTwZhvzu4p5qPEj39FCgBXFdjQ&s"
+    },
+    {
+      "id": 19,
+      "name": "Институт искусств Чикаго",
+      "city": "Чикаго",
+      "country": "США",
+      "description": "Один из старейших и крупнейших художественных музеев США.",
+      "artworksCount": 300000,
+      "visitorsYear": 1700000,
+      "foundedYear": 1879,
+      "emoji": "🏙️",
+      "museumImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Art_Institute_of_Chicago_%2851575570710%29.jpg"
+    },
+    {
+      "id": 20,
+      "name": "Лувр Абу-Даби",
+      "city": "Абу-Даби",
+      "country": "ОАЭ",
+      "description": "Универсальный музей искусства и цивилизаций.",
+      "artworksCount": 600,
+      "visitorsYear": 2000000,
+      "foundedYear": 2017,
+      "emoji": "🌍",
+      "museumImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBKke-qURzPctk-SKYNUvFR3LEVdcY3IIArg&s"
     }
   ]
 }
