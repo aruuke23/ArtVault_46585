@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorBackground">#0C0A08</color>
+    <color name="colorSurface">#141210</color>
+    <color name="colorCard">#1A1714</color>
+    <color name="colorBorder">#2A2520</color>
+    <color name="colorGold">#C9A84C</color>
+    <color name="colorGoldLight">#E8C97A</color>
+    <color name="colorCream">#F5EDD8</color>
+    <color name="colorTextPrimary">#EDE5D4</color>
+    <color name="colorTextSecondary">#94A3B8</color>
+    <color name="colorTextMuted">#5A5040</color>
+    <color name="colorPrimary">#C9A84C</color>
+    <color name="colorPrimaryDark">#0C0A08</color>
+</resources>

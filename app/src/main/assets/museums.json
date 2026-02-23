@@ -1,0 +1,59 @@
+{
+  "museums": [
+    {
+      "id": 1,
+      "name": "Лувр",
+      "city": "Париж",
+      "country": "Франция",
+      "description": "Крупнейший художественный музей мира. Хранит Мону Лизу и Венеру Милосскую.",
+      "artworksCount": 38000,
+      "visitorsYear": 9000000,
+      "foundedYear": 1793,
+      "emoji": "🏛️"
+    },
+    {
+      "id": 2,
+      "name": "Эрмитаж",
+      "city": "Санкт-Петербург",
+      "country": "Россия",
+      "description": "Один из крупнейших музеев мира. Коллекция — более 3 миллионов предметов.",
+      "artworksCount": 3000000,
+      "visitorsYear": 5000000,
+      "foundedYear": 1764,
+      "emoji": "🏰"
+    },
+    {
+      "id": 3,
+      "name": "MoMA",
+      "city": "Нью-Йорк",
+      "country": "США",
+      "description": "Музей современного искусства. Хранит Звёздную ночь Ван Гога.",
+      "artworksCount": 200000,
+      "visitorsYear": 3000000,
+      "foundedYear": 1929,
+      "emoji": "🗽"
+    },
+    {
+      "id": 4,
+      "name": "Прадо",
+      "city": "Мадрид",
+      "country": "Испания",
+      "description": "Главный национальный музей Испании. Работы Гойи и Веласкеса.",
+      "artworksCount": 8200,
+      "visitorsYear": 3000000,
+      "foundedYear": 1819,
+      "emoji": "🇪🇸"
+    },
+    {
+      "id": 5,
+      "name": "Тейт Модерн",
+      "city": "Лондон",
+      "country": "Великобритания",
+      "description": "Национальная галерея современного искусства на берегу Темзы.",
+      "artworksCount": 70000,
+      "visitorsYear": 5800000,
+      "foundedYear": 2000,
+      "emoji": "🎨"
+    }
+  ]
+}

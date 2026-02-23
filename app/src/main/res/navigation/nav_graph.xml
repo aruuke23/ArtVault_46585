@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment android:id="@+id/homeFragment"
+        android:name="com.example.artvault.ui.HomeFragment"
+        android:label="Главная">
+        <action android:id="@+id/toMuseum"
+            app:destination="@id/museumFragment" />
+        <action android:id="@+id/toArtwork"
+            app:destination="@id/artworkFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/museumFragment"
+        android:name="com.example.artvault.ui.MuseumFragment"
+        android:label="Музей">
+        <argument android:name="museumId"
+            app:argType="integer" android:defaultValue="0" />
+        <action android:id="@+id/toArtworkFromMuseum"
+            app:destination="@id/artworkFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/artworkFragment"
+        android:name="com.example.artvault.ui.ArtworkFragment"
+        android:label="Картина">
+        <argument android:name="artworkId"
+            app:argType="integer" android:defaultValue="0" />
+    </fragment>
+
+    <fragment android:id="@+id/searchFragment"
+        android:name="com.example.artvault.ui.SearchFragment"
+        android:label="Поиск" />
+
+    <fragment android:id="@+id/favoritesFragment"
+        android:name="com.example.artvault.ui.FavoritesFragment"
+        android:label="Избранное" />
+
+    <fragment android:id="@+id/profileFragment"
+        android:name="com.example.artvault.ui.ProfileFragment"
+        android:label="Профиль" />
+
+</navigation>
