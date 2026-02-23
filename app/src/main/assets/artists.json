@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "name": "Винсент ван Гог",
+    "nationality": "Нидерланды",
+    "birthYear": "1853",
+    "deathYear": "1890",
+    "portraitUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Vincent_van_Gog_-_Self-Portrait_-_Google_Art_Project.jpg",
+    "description": "Нидерландский художник-постимпрессионист, чьи работы оказали огромное влияние на искусство XX века. За свою жизнь создал более 2000 произведений."
+  },
+  {
+    "id": 2,
+    "name": "Леонардо да Винчи",
+    "nationality": "Италия",
+    "birthYear": "1452",
+    "deathYear": "1519",
+    "portraitUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Leonardo_self.jpg",
+    "description": "Итальянский художник, скульптор, архитектор, учёный и изобретатель эпохи Возрождения. Один из величайших гениев в истории человечества."
+  },
+  {
+    "id": 3,
+    "name": "Рембрандт",
+    "nationality": "Нидерланды",
+    "birthYear": "1606",
+    "deathYear": "1669",
+    "portraitUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Rembrandt_self_portrait.jpg",
+    "description": "Величайший художник Золотого века Голландии, мастер светотени и психологического портрета."
+  },
+  {
+    "id": 4,
+    "name": "Клод Моне",
+    "nationality": "Франция",
+    "birthYear": "1840",
+    "deathYear": "1926",
+    "portraitUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Claude_Monet_1899_Nadar.jpg",
+    "description": "Французский живописец, один из основателей импрессионизма. Его картина «Впечатление. Восходящее солнце» дала название движению."
+  },
+  {
+    "id": 5,
+    "name": "Пабло Пикассо",
+    "nationality": "Испания",
+    "birthYear": "1881",
+    "deathYear": "1973",
+    "portraitUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/Pablo_picasso_1.jpg",
+    "description": "Испанский художник, скульптор, график, керамист и дизайнер. Основоположник кубизма, один из самых влиятельных художников XX века."
+  },
+  {
+    "id": 6,
+    "name": "Микеланджело",
+    "nationality": "Италия",
+    "birthYear": "1475",
+    "deathYear": "1564",
+    "portraitUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/Michelangelo_Daniele_da_Volterra.jpg",
+    "description": "Итальянский скульптор, живописец, архитектор и поэт эпохи Высокого Возрождения. Создатель статуи Давида и фресок Сикстинской капеллы."
+  },
+  {
+    "id": 7,
+    "name": "Эдвард Мунк",
+    "nationality": "Норвегия",
+    "birthYear": "1863",
+    "deathYear": "1944",
+    "portraitUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Edvard_Munch_1921.jpg",
+    "description": "Норвежский художник, чья картина «Крик» стала иконой экспрессионизма и символом экзистенциальной тревоги."
+  },
+  {
+    "id": 8,
+    "name": "Сальвадор Дали",
+    "nationality": "Испания",
+    "birthYear": "1904",
+    "deathYear": "1989",
+    "portraitUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/Salvador_Dal%C3%AD_1939.jpg",
+    "description": "Испанский художник-сюрреалист, известный своими сюрреалистическими и сновидческими образами, самая известная работа - «Постоянство памяти»."
+  }
+]

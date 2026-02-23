@@ -5,6 +5,7 @@ import android.util.Log;
 
 import com.example.artvault.model.Artwork;
 import com.example.artvault.model.Museum;
+import com.example.artvault.model.Artist;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -18,12 +19,15 @@ public class ArtVaultRepository {
     private static final String TAG = "ArtVaultRepository";
     private final List<Museum> museums = new ArrayList<>();
     private final List<Artwork> artworks = new ArrayList<>();
+    private final List<Artist> artists = new ArrayList<>();
 
     public ArtVaultRepository(Context context) {
         loadMuseums(context);
         loadArtworks(context);
+        loadArtists(context);
     }
 
+    // Museums methods (как было)
     public List<Museum> getAllMuseums() {
         return new ArrayList<>(museums);
     }
@@ -33,14 +37,6 @@ public class ArtVaultRepository {
             if (m.getId() == id) return m;
         }
         return null;
-    }
-
-    public List<Museum> getFavoriteMuseums() {
-        List<Museum> result = new ArrayList<>();
-        for (Museum m : museums) {
-            if (m.isFavorite()) result.add(m);
-        }
-        return result;
     }
 
     public List<Museum> searchMuseums(String query) {
@@ -59,15 +55,7 @@ public class ArtVaultRepository {
         return result;
     }
 
-    public void toggleMuseumFavorite(int id) {
-        for (Museum m : museums) {
-            if (m.getId() == id) {
-                m.setFavorite(!m.isFavorite());
-                break;
-            }
-        }
-    }
-
+    // Artworks methods (как было)
     public List<Artwork> getAllArtworks() {
         return new ArrayList<>(artworks);
     }
@@ -94,14 +82,6 @@ public class ArtVaultRepository {
         return artworks.isEmpty() ? null : artworks.get(0);
     }
 
-    public List<Artwork> getFavoriteArtworks() {
-        List<Artwork> result = new ArrayList<>();
-        for (Artwork a : artworks) {
-            if (a.isFavorite()) result.add(a);
-        }
-        return result;
-    }
-
     public List<Artwork> searchArtworks(String query) {
         List<Artwork> result = new ArrayList<>();
         if (query == null || query.trim().isEmpty()) {
@@ -118,13 +98,50 @@ public class ArtVaultRepository {
         return result;
     }
 
-    public void toggleArtworkFavorite(int id) {
+    // НОВЫЙ МЕТОД: получить картины по художнику
+    public List<Artwork> getArtworksByArtist(String artistName) {
+        List<Artwork> result = new ArrayList<>();
+        String q = artistName.toLowerCase().trim();
         for (Artwork a : artworks) {
-            if (a.getId() == id) {
-                a.setFavorite(!a.isFavorite());
-                break;
+            if (a.getArtist().toLowerCase().contains(q)) {
+                result.add(a);
             }
         }
+        return result;
+    }
+
+    // Artists methods
+    public List<Artist> getAllArtists() {
+        return new ArrayList<>(artists);
+    }
+
+    public Artist getArtistById(int id) {
+        for (Artist a : artists) {
+            if (a.getId() == id) return a;
+        }
+        return null;
+    }
+
+    public Artist getArtistByName(String name) {
+        for (Artist a : artists) {
+            if (a.getName().equalsIgnoreCase(name)) return a;
+        }
+        return null;
+    }
+
+    public List<Artist> searchArtists(String query) {
+        List<Artist> result = new ArrayList<>();
+        if (query == null || query.trim().isEmpty()) {
+            return getAllArtists();
+        }
+        String q = query.toLowerCase().trim();
+        for (Artist a : artists) {
+            if (a.getName().toLowerCase().contains(q)
+                    || a.getNationality().toLowerCase().contains(q)) {
+                result.add(a);
+            }
+        }
+        return result;
     }
 
     private void loadMuseums(Context context) {
@@ -145,7 +162,7 @@ public class ArtVaultRepository {
                 m.setVisitorsYear(o.optInt("visitorsYear", 0));
                 m.setFoundedYear(o.optInt("foundedYear", 0));
                 m.setEmoji(o.optString("emoji", "🏛️"));
-                m.setMuseumImageUrl(o.optString("museumImageUrl", "")); // ДОБАВЛЕНО
+                m.setMuseumImageUrl(o.optString("museumImageUrl", ""));
                 m.setFavorite(false);
                 museums.add(m);
             }
@@ -174,15 +191,40 @@ public class ArtVaultRepository {
                 a.setDescription(o.optString("description", ""));
                 a.setEmoji(o.optString("emoji", "🎨"));
                 a.setMuseumId(o.getInt("museumId"));
-                a.setImageUrl(o.optString("imageUrl", "")); // СВОЕ изображение
+                a.setImageUrl(o.optString("imageUrl", ""));
                 a.setDailyArt(o.optBoolean("isDailyArt", false));
-                a.setFavorite(o.optBoolean("isFavorite", false));
+                a.setFavorite(false);
 
                 artworks.add(a);
             }
             Log.d(TAG, "Загружено картин: " + artworks.size());
         } catch (Exception e) {
             Log.e(TAG, "Ошибка загрузки картин", e);
+        }
+    }
+
+    private void loadArtists(Context context) {
+        try {
+            String json = readAsset(context, "artists.json");
+            JSONArray arr = new JSONArray(json);
+
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject o = arr.getJSONObject(i);
+                Artist a = new Artist(
+                        o.getInt("id"),
+                        o.getString("name"),
+                        o.getString("nationality"),
+                        o.getString("birthYear"),
+                        o.getString("deathYear"),
+                        o.optString("portraitUrl", ""),
+                        o.optString("description", "")
+                );
+                a.setFavorite(false);
+                artists.add(a);
+            }
+            Log.d(TAG, "Загружено художников: " + artists.size());
+        } catch (Exception e) {
+            Log.e(TAG, "Ошибка загрузки художников", e);
         }
     }
 

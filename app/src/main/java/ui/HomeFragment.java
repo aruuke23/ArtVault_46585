@@ -79,7 +79,6 @@ public class HomeFragment extends Fragment {
     }
 
     private void setupObservers() {
-        // Наблюдаем за картиной дня (из artworks.json)
         viewModel.getDailyArtwork().observe(getViewLifecycleOwner(), artwork -> {
             if (artwork != null) {
                 displayArtwork(artwork);
@@ -91,7 +90,6 @@ public class HomeFragment extends Fragment {
             }
         });
 
-        // Наблюдаем за списком музеев (из museums.json)
         viewModel.getMuseums().observe(getViewLifecycleOwner(), museums -> {
             if (museums != null && !museums.isEmpty()) {
                 setupMuseumsRecycler(museums);
@@ -100,7 +98,6 @@ public class HomeFragment extends Fragment {
     }
 
     private void setupMuseumsRecycler(List<Museum> museums) {
-        // Берем первые 10 музеев
         List<Museum> topMuseums = museums.size() > 10 ? museums.subList(0, 10) : museums;
 
         museumAdapter = new MuseumAdapter(topMuseums, museum -> {
@@ -116,7 +113,9 @@ public class HomeFragment extends Fragment {
         buttonFavorite.setOnClickListener(v -> {
             Artwork current = viewModel.getDailyArtwork().getValue();
             if (current != null) {
-                viewModel.toggleArtworkFavorite(current.getId());
+                // ИСПРАВЛЕНО: передаем весь объект Artwork, а не id
+                viewModel.toggleArtworkFavorite(current);
+                updateFavoriteButton(current.isFavorite());
             }
         });
     }
@@ -138,7 +137,6 @@ public class HomeFragment extends Fragment {
 
         updateFavoriteButton(artwork.isFavorite());
 
-        // Загружаем СВОЕ изображение картины дня
         if (artwork.getImageUrl() != null && !artwork.getImageUrl().isEmpty()) {
             Glide.with(this)
                     .load(artwork.getImageUrl())
