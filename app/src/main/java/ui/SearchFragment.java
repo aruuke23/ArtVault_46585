@@ -25,7 +25,7 @@ public class SearchFragment extends Fragment {
     private EditText searchInput;
     private TabLayout tabLayout;
     private ViewPager2 viewPager;
-    private SearchPagerAdapter pagerAdapter;
+    private com.example.artvault.ui.SearchPagerAdapter pagerAdapter;
 
     @Nullable
     @Override

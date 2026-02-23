@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import android.os.AsyncTask;
+import android.util.Log;
 
 import com.example.artvault.database.AppDatabase;
 import com.example.artvault.database.FavoriteArtwork;
@@ -20,6 +21,7 @@ import java.util.ArrayList;
 
 public class MainViewModel extends AndroidViewModel {
 
+    private static final String TAG = "MainViewModel";
     private final ArtVaultRepository repo;
     private final AppDatabase database;
 
@@ -38,6 +40,7 @@ public class MainViewModel extends AndroidViewModel {
 
     public MainViewModel(Application app) {
         super(app);
+        Log.d(TAG, "MainViewModel создан");
         repo = new ArtVaultRepository(app);
         database = AppDatabase.getInstance(app);
         refreshAll();
@@ -45,10 +48,15 @@ public class MainViewModel extends AndroidViewModel {
     }
 
     private void refreshAll() {
+        Log.d(TAG, "Обновление всех данных");
         museumsLive.setValue(repo.getAllMuseums());
         artworksLive.setValue(repo.getAllArtworks());
         artistsLive.setValue(repo.getAllArtists());
         dailyArtLive.setValue(repo.getDailyArtwork());
+
+        Log.d(TAG, "Загружено музеев: " + (repo.getAllMuseums() != null ? repo.getAllMuseums().size() : 0));
+        Log.d(TAG, "Загружено картин: " + (repo.getAllArtworks() != null ? repo.getAllArtworks().size() : 0));
+        Log.d(TAG, "Загружено художников: " + (repo.getAllArtists() != null ? repo.getAllArtists().size() : 0));
     }
 
     private void loadFavorites() {
@@ -59,11 +67,17 @@ public class MainViewModel extends AndroidViewModel {
         @Override
         protected Void doInBackground(Void... voids) {
             try {
-                favoriteArtworksLive.postValue(database.favoriteDao().getAllFavoriteArtworks());
-                favoriteMuseumsLive.postValue(database.favoriteDao().getAllFavoriteMuseums());
-                favoriteArtistsLive.postValue(database.favoriteDao().getAllFavoriteArtists());
+                List<FavoriteArtwork> favArtworks = database.favoriteDao().getAllFavoriteArtworks();
+                List<FavoriteMuseum> favMuseums = database.favoriteDao().getAllFavoriteMuseums();
+                List<FavoriteArtist> favArtists = database.favoriteDao().getAllFavoriteArtists();
+
+                favoriteArtworksLive.postValue(favArtworks);
+                favoriteMuseumsLive.postValue(favMuseums);
+                favoriteArtistsLive.postValue(favArtists);
+
+                Log.d(TAG, "Загружено избранных картин: " + (favArtworks != null ? favArtworks.size() : 0));
             } catch (Exception e) {
-                e.printStackTrace();
+                Log.e(TAG, "Ошибка загрузки избранного", e);
             }
             return null;
         }
@@ -135,14 +149,25 @@ public class MainViewModel extends AndroidViewModel {
     }
 
     public void search(String query) {
+        Log.d(TAG, "Поисковый запрос: '" + query + "'");
+
         if (query == null || query.trim().isEmpty()) {
+            Log.d(TAG, "Пустой запрос, очищаем результаты");
             searchArtworksLive.setValue(new ArrayList<>());
             searchMuseumsLive.setValue(new ArrayList<>());
             searchArtistsLive.setValue(new ArrayList<>());
         } else {
-            searchArtworksLive.setValue(repo.searchArtworks(query));
-            searchMuseumsLive.setValue(repo.searchMuseums(query));
-            searchArtistsLive.setValue(repo.searchArtists(query));
+            List<Artwork> artworks = repo.searchArtworks(query);
+            List<Museum> museums = repo.searchMuseums(query);
+            List<Artist> artists = repo.searchArtists(query);
+
+            Log.d(TAG, "Найдено картин: " + artworks.size());
+            Log.d(TAG, "Найдено музеев: " + museums.size());
+            Log.d(TAG, "Найдено художников: " + artists.size());
+
+            searchArtworksLive.setValue(artworks);
+            searchMuseumsLive.setValue(museums);
+            searchArtistsLive.setValue(artists);
         }
     }
 
@@ -151,6 +176,7 @@ public class MainViewModel extends AndroidViewModel {
 
         boolean newFavoriteState = !artwork.isFavorite();
         artwork.setFavorite(newFavoriteState);
+        Log.d(TAG, "Переключение избранного для картины: " + artwork.getTitle() + " -> " + newFavoriteState);
         new ToggleArtworkFavoriteTask().execute(artwork);
     }
 
@@ -161,7 +187,6 @@ public class MainViewModel extends AndroidViewModel {
                 Artwork artwork = params[0];
 
                 if (artwork.isFavorite()) {
-                    // Добавляем в избранное
                     FavoriteArtwork fav = new FavoriteArtwork(
                             artwork.getId(),
                             artwork.getTitle(),
@@ -171,12 +196,13 @@ public class MainViewModel extends AndroidViewModel {
                             artwork.getMuseumId()
                     );
                     database.favoriteDao().insertArtwork(fav);
+                    Log.d(TAG, "Картина добавлена в избранное: " + artwork.getTitle());
                 } else {
-                    // Удаляем из избранного
                     database.favoriteDao().deleteArtworkById(artwork.getId());
+                    Log.d(TAG, "Картина удалена из избранного: " + artwork.getTitle());
                 }
             } catch (Exception e) {
-                e.printStackTrace();
+                Log.e(TAG, "Ошибка при переключении избранного для картины", e);
             }
             return null;
         }
@@ -184,7 +210,6 @@ public class MainViewModel extends AndroidViewModel {
         @Override
         protected void onPostExecute(Void aVoid) {
             loadFavorites();
-            // Обновляем список картин, чтобы обновить иконки избранного
             artworksLive.setValue(repo.getAllArtworks());
         }
     }
@@ -194,6 +219,7 @@ public class MainViewModel extends AndroidViewModel {
 
         boolean newFavoriteState = !museum.isFavorite();
         museum.setFavorite(newFavoriteState);
+        Log.d(TAG, "Переключение избранного для музея: " + museum.getName() + " -> " + newFavoriteState);
         new ToggleMuseumFavoriteTask().execute(museum);
     }
 
@@ -204,7 +230,6 @@ public class MainViewModel extends AndroidViewModel {
                 Museum museum = params[0];
 
                 if (museum.isFavorite()) {
-                    // Добавляем в избранное
                     FavoriteMuseum fav = new FavoriteMuseum(
                             museum.getId(),
                             museum.getName(),
@@ -214,12 +239,13 @@ public class MainViewModel extends AndroidViewModel {
                             museum.getFoundedYear()
                     );
                     database.favoriteDao().insertMuseum(fav);
+                    Log.d(TAG, "Музей добавлен в избранное: " + museum.getName());
                 } else {
-                    // Удаляем из избранного
                     database.favoriteDao().deleteMuseumById(museum.getId());
+                    Log.d(TAG, "Музей удален из избранного: " + museum.getName());
                 }
             } catch (Exception e) {
-                e.printStackTrace();
+                Log.e(TAG, "Ошибка при переключении избранного для музея", e);
             }
             return null;
         }
@@ -227,7 +253,6 @@ public class MainViewModel extends AndroidViewModel {
         @Override
         protected void onPostExecute(Void aVoid) {
             loadFavorites();
-            // Обновляем список музеев
             museumsLive.setValue(repo.getAllMuseums());
         }
     }
@@ -237,6 +262,7 @@ public class MainViewModel extends AndroidViewModel {
 
         boolean newFavoriteState = !artist.isFavorite();
         artist.setFavorite(newFavoriteState);
+        Log.d(TAG, "Переключение избранного для художника: " + artist.getName() + " -> " + newFavoriteState);
         new ToggleArtistFavoriteTask().execute(artist);
     }
 
@@ -247,7 +273,6 @@ public class MainViewModel extends AndroidViewModel {
                 Artist artist = params[0];
 
                 if (artist.isFavorite()) {
-                    // Добавляем в избранное
                     FavoriteArtist fav = new FavoriteArtist(
                             artist.getName(),
                             artist.getNationality(),
@@ -257,18 +282,19 @@ public class MainViewModel extends AndroidViewModel {
                             artist.getDescription()
                     );
                     database.favoriteDao().insertArtist(fav);
+                    Log.d(TAG, "Художник добавлен в избранное: " + artist.getName());
                 } else {
-                    // Удаляем из избранного
                     List<FavoriteArtist> all = database.favoriteDao().getAllFavoriteArtists();
                     for (FavoriteArtist a : all) {
                         if (a.getName().equals(artist.getName())) {
                             database.favoriteDao().deleteArtist(a);
+                            Log.d(TAG, "Художник удален из избранного: " + artist.getName());
                             break;
                         }
                     }
                 }
             } catch (Exception e) {
-                e.printStackTrace();
+                Log.e(TAG, "Ошибка при переключении избранного для художника", e);
             }
             return null;
         }
@@ -276,12 +302,10 @@ public class MainViewModel extends AndroidViewModel {
         @Override
         protected void onPostExecute(Void aVoid) {
             loadFavorites();
-            // Обновляем список художников
             artistsLive.setValue(repo.getAllArtists());
         }
     }
 
-    // Метод для обновления данных
     public void refreshData() {
         refreshAll();
         loadFavorites();

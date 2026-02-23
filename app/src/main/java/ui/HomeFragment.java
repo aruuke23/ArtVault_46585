@@ -39,7 +39,7 @@ public class HomeFragment extends Fragment {
     private TextView textMuseumInfo;
     private Button buttonFavorite;
     private RecyclerView recyclerMuseums;
-    private MuseumAdapter museumAdapter;
+    private com.example.artvault.ui.MuseumAdapter museumAdapter;
 
     @Nullable
     @Override
@@ -100,7 +100,7 @@ public class HomeFragment extends Fragment {
     private void setupMuseumsRecycler(List<Museum> museums) {
         List<Museum> topMuseums = museums.size() > 10 ? museums.subList(0, 10) : museums;
 
-        museumAdapter = new MuseumAdapter(topMuseums, museum -> {
+        museumAdapter = new com.example.artvault.ui.MuseumAdapter(topMuseums, museum -> {
             Toast.makeText(getContext(),
                     museum.getName() + " (" + museum.getFoundedYear() + ")",
                     Toast.LENGTH_LONG).show();

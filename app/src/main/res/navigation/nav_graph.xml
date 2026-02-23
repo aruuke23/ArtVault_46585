@@ -5,15 +5,98 @@
     android:id="@+id/nav_graph"
     app:startDestination="@id/homeFragment">
 
-    <fragment android:id="@+id/homeFragment"
+    <!-- Главный экран -->
+    <fragment
+        android:id="@+id/homeFragment"
         android:name="com.example.artvault.ui.HomeFragment"
         android:label="Главная">
-        <action android:id="@+id/toMuseum"
-            app:destination="@id/museumFragment" />
-        <action android:id="@+id/toArtwork"
-            app:destination="@id/artworkFragment" />
+        <action
+            android:id="@+id/toMuseumDetail"
+            app:destination="@id/museumDetailFragment" />
+        <action
+            android:id="@+id/toArtworkDetail"
+            app:destination="@id/artworkDetailFragment" />
+        <action
+            android:id="@+id/toArtistDetail"
+            app:destination="@id/artistDetailFragment" />
     </fragment>
 
+    <!-- Поиск -->
+    <fragment
+        android:id="@+id/searchFragment"
+        android:name="com.example.artvault.ui.SearchFragment"
+        android:label="Поиск">
+        <action
+            android:id="@+id/toArtworkDetailFromSearch"
+            app:destination="@id/artworkDetailFragment" />
+        <action
+            android:id="@+id/toMuseumDetailFromSearch"
+            app:destination="@id/museumDetailFragment" />
+        <action
+            android:id="@+id/toArtistDetailFromSearch"
+            app:destination="@id/artistDetailFragment" />
+    </fragment>
+
+    <!-- Избранное -->
+    <fragment
+        android:id="@+id/favoritesFragment"
+        android:name="com.example.artvault.ui.FavoritesFragment"
+        android:label="Избранное">
+        <action
+            android:id="@+id/toArtworkDetailFromFavorites"
+            app:destination="@id/artworkDetailFragment" />
+        <action
+            android:id="@+id/toMuseumDetailFromFavorites"
+            app:destination="@id/museumDetailFragment" />
+        <action
+            android:id="@+id/toArtistDetailFromFavorites"
+            app:destination="@id/artistDetailFragment" />
+    </fragment>
+
+    <!-- Профиль -->
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.artvault.ui.ProfileFragment"
+        android:label="Профиль" />
+
+    <!-- Детальный экран картины -->
+    <fragment
+        android:id="@+id/artworkDetailFragment"
+        android:name="com.example.artvault.ui.ArtworkDetailFragment"
+        android:label="Картина">
+        <argument
+            android:name="artworkId"
+            app:argType="integer" />
+        <action
+            android:id="@+id/toMuseumFromArtwork"
+            app:destination="@id/museumDetailFragment" />
+    </fragment>
+
+    <!-- Детальный экран музея -->
+    <fragment
+        android:id="@+id/museumDetailFragment"
+        android:name="com.example.artvault.ui.MuseumDetailFragment"
+        android:label="Музей">
+        <argument
+            android:name="museumId"
+            app:argType="integer" />
+        <action
+            android:id="@+id/toArtworkFromMuseum"
+            app:destination="@id/artworkDetailFragment" />
+    </fragment>
+
+    <!-- Детальный экран художника -->
+    <fragment
+        android:id="@+id/artistDetailFragment"
+        android:name="com.example.artvault.ui.ArtistDetailFragment"
+        android:label="Художник">
+        <argument
+            android:name="artistId"
+            app:argType="integer" />
+    </fragment>
+
+    <!-- (Опционально) Остались от предыдущей версии - можно удалить если не используются -->
+    <!--
     <fragment android:id="@+id/museumFragment"
         android:name="com.example.artvault.ui.MuseumFragment"
         android:label="Музей">
@@ -29,17 +112,6 @@
         <argument android:name="artworkId"
             app:argType="integer" android:defaultValue="0" />
     </fragment>
-
-    <fragment android:id="@+id/searchFragment"
-        android:name="com.example.artvault.ui.SearchFragment"
-        android:label="Поиск" />
-
-    <fragment android:id="@+id/favoritesFragment"
-        android:name="com.example.artvault.ui.FavoritesFragment"
-        android:label="Избранное" />
-
-    <fragment android:id="@+id/profileFragment"
-        android:name="com.example.artvault.ui.ProfileFragment"
-        android:label="Профиль" />
+    -->
 
 </navigation>
