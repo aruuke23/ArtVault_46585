@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.example.artvault.R;
 import com.example.artvault.model.Museum;
+import com.example.artvault.viewmodel.MainViewModel;
 
 import java.util.List;
 
@@ -19,14 +20,16 @@ public class MuseumAdapter extends RecyclerView.Adapter<MuseumAdapter.MuseumView
 
     private List<Museum> museums;
     private OnMuseumClickListener listener;
+    private MainViewModel viewModel;
 
     public interface OnMuseumClickListener {
         void onMuseumClick(Museum museum);
     }
 
-    public MuseumAdapter(List<Museum> museums, OnMuseumClickListener listener) {
+    public MuseumAdapter(List<Museum> museums, OnMuseumClickListener listener, MainViewModel viewModel) {
         this.museums = museums;
         this.listener = listener;
+        this.viewModel = viewModel;
     }
 
     @NonNull
@@ -40,7 +43,7 @@ public class MuseumAdapter extends RecyclerView.Adapter<MuseumAdapter.MuseumView
     @Override
     public void onBindViewHolder(@NonNull MuseumViewHolder holder, int position) {
         Museum museum = museums.get(position);
-        holder.bind(museum, listener);
+        holder.bind(museum, listener, viewModel);
     }
 
     @Override
@@ -54,6 +57,8 @@ public class MuseumAdapter extends RecyclerView.Adapter<MuseumAdapter.MuseumView
         private TextView textName;
         private TextView textCity;
         private TextView textArtworks;
+        private TextView textFounded;
+        private ImageView favoriteButton;
         private View goldBorder;
 
         public MuseumViewHolder(@NonNull View itemView) {
@@ -63,12 +68,15 @@ public class MuseumAdapter extends RecyclerView.Adapter<MuseumAdapter.MuseumView
             textName = itemView.findViewById(R.id.text_museum_name);
             textCity = itemView.findViewById(R.id.text_museum_city);
             textArtworks = itemView.findViewById(R.id.text_museum_artworks);
+            textFounded = itemView.findViewById(R.id.text_museum_founded);
+            favoriteButton = itemView.findViewById(R.id.favorite_button);
             goldBorder = itemView.findViewById(R.id.gold_border);
         }
 
-        public void bind(Museum museum, OnMuseumClickListener listener) {
+        public void bind(Museum museum, OnMuseumClickListener listener, MainViewModel viewModel) {
             textName.setText(museum.getName());
             textCity.setText(museum.getCity() + ", " + museum.getCountry());
+            textFounded.setText("Основан в " + museum.getFoundedYear());
 
             // Форматируем число произведений
             String artworksCount;
@@ -81,7 +89,7 @@ public class MuseumAdapter extends RecyclerView.Adapter<MuseumAdapter.MuseumView
             }
             textArtworks.setText(artworksCount + " произведений");
 
-            // Загружаем СВОЕ изображение музея из museumImageUrl
+            // Загружаем изображение музея
             if (museum.getMuseumImageUrl() != null && !museum.getMuseumImageUrl().isEmpty()) {
                 imageArtwork.setVisibility(View.VISIBLE);
                 textEmoji.setVisibility(View.GONE);
@@ -93,11 +101,21 @@ public class MuseumAdapter extends RecyclerView.Adapter<MuseumAdapter.MuseumView
                         .centerCrop()
                         .into(imageArtwork);
             } else {
-                // Если нет своего изображения, показываем эмодзи
                 imageArtwork.setVisibility(View.GONE);
                 textEmoji.setVisibility(View.VISIBLE);
                 textEmoji.setText(museum.getEmoji());
             }
+
+            // Обновляем иконку избранного
+            updateFavoriteIcon(museum.isFavorite());
+
+            // Клик по иконке избранного
+            favoriteButton.setOnClickListener(v -> {
+                if (viewModel != null) {
+                    viewModel.toggleMuseumFavorite(museum);
+                    updateFavoriteIcon(museum.isFavorite());
+                }
+            });
 
             // Золотая рамка для избранного
             if (museum.isFavorite()) {
@@ -106,11 +124,22 @@ public class MuseumAdapter extends RecyclerView.Adapter<MuseumAdapter.MuseumView
                 goldBorder.setVisibility(View.GONE);
             }
 
+            // Клик по всей карточке
             itemView.setOnClickListener(v -> {
                 if (listener != null) {
                     listener.onMuseumClick(museum);
                 }
             });
+        }
+
+        private void updateFavoriteIcon(boolean isFavorite) {
+            if (isFavorite) {
+                favoriteButton.setImageResource(R.drawable.ic_favorite_gold);
+                favoriteButton.setAlpha(1.0f);
+            } else {
+                favoriteButton.setImageResource(R.drawable.ic_favorite_border);
+                favoriteButton.setAlpha(0.5f);
+            }
         }
     }
 }

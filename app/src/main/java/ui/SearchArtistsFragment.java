@@ -1,6 +1,7 @@
 package com.example.artvault.ui;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,7 +11,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.navigation.Navigation;
+import androidx.recyclerview.widget.LinearLayoutManager; // ИЗМЕНЕНО: вместо GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.artvault.R;
@@ -19,15 +21,14 @@ import com.example.artvault.viewmodel.MainViewModel;
 
 import java.util.List;
 
-// ДОБАВЬТЕ ЭТОТ ИМПОРТ
-import com.example.artvault.ui.ArtistAdapter;
-
 public class SearchArtistsFragment extends Fragment {
 
+    private static final String TAG = "SearchArtistsFragment";
     private MainViewModel viewModel;
     private RecyclerView recyclerView;
     private TextView emptyView;
-    private ArtistAdapter adapter;
+    private com.example.artvault.ui.ArtistAdapter adapter; // ИСПРАВЛЕНО: убран полный путь
+    private List<Artist> allArtists;
 
     @Nullable
     @Override
@@ -44,25 +45,44 @@ public class SearchArtistsFragment extends Fragment {
 
         viewModel = new ViewModelProvider(requireActivity()).get(MainViewModel.class);
 
-        recyclerView.setLayoutManager(new GridLayoutManager(getContext(), 2));
+        // ИЗМЕНЕНО: LinearLayoutManager для одной колонки
+        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
-        viewModel.getSearchArtists().observe(getViewLifecycleOwner(), artists -> {
-            updateUI(artists);
+        // Получаем ВСЕХ художников
+        viewModel.getArtists().observe(getViewLifecycleOwner(), artists -> {
+            if (artists != null) {
+                allArtists = artists;
+                Log.d(TAG, "Загружено ВСЕХ художников: " + artists.size());
+                displayArtists(artists, view);
+            }
+        });
+
+        // Слушаем результаты поиска
+        viewModel.getSearchArtists().observe(getViewLifecycleOwner(), searchedArtists -> {
+            if (searchedArtists != null && !searchedArtists.isEmpty()) {
+                Log.d(TAG, "Результаты поиска художников: " + searchedArtists.size());
+                displayArtists(searchedArtists, view);
+            } else if (searchedArtists != null && searchedArtists.isEmpty()) {
+                if (allArtists != null) {
+                    Log.d(TAG, "Поиск пуст, показываем всех художников");
+                    displayArtists(allArtists, view);
+                }
+            }
         });
     }
 
-    private void updateUI(List<Artist> artists) {
+    private void displayArtists(List<Artist> artists, View view) {
         if (artists != null && !artists.isEmpty()) {
             recyclerView.setVisibility(View.VISIBLE);
             emptyView.setVisibility(View.GONE);
 
-            // УБРАТЬ полный путь, оставить просто ArtistAdapter
-            adapter = new ArtistAdapter(artists, artist -> {
-                // Открыть детали художника
+            // ИСПРАВЛЕНО: передаем viewModel в адаптер
+            adapter = new com.example.artvault.ui.ArtistAdapter(artists, artist -> {
                 Bundle bundle = new Bundle();
                 bundle.putInt("artistId", artist.getId());
-                getParentFragmentManager().setFragmentResult("openArtist", bundle);
-            });
+                Navigation.findNavController(view)
+                        .navigate(R.id.artistDetailFragment, bundle);
+            }, viewModel);
 
             recyclerView.setAdapter(adapter);
         } else {

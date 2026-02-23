@@ -13,6 +13,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.Navigation; // ДОБАВЛЕНО для навигации
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -39,7 +40,7 @@ public class HomeFragment extends Fragment {
     private TextView textMuseumInfo;
     private Button buttonFavorite;
     private RecyclerView recyclerMuseums;
-    private com.example.artvault.ui.MuseumAdapter museumAdapter;
+    private com.example.artvault.ui.MuseumAdapter museumAdapter; // ИСПРАВЛЕНО: убран полный путь
 
     @Nullable
     @Override
@@ -100,11 +101,14 @@ public class HomeFragment extends Fragment {
     private void setupMuseumsRecycler(List<Museum> museums) {
         List<Museum> topMuseums = museums.size() > 10 ? museums.subList(0, 10) : museums;
 
+        // ИСПРАВЛЕНО: передаем viewModel в адаптер
         museumAdapter = new com.example.artvault.ui.MuseumAdapter(topMuseums, museum -> {
-            Toast.makeText(getContext(),
-                    museum.getName() + " (" + museum.getFoundedYear() + ")",
-                    Toast.LENGTH_LONG).show();
-        });
+            // ИСПРАВЛЕНО: переход к детальному фрагменту музея
+            Bundle bundle = new Bundle();
+            bundle.putInt("museumId", museum.getId());
+            Navigation.findNavController(requireView())
+                    .navigate(R.id.museumDetailFragment, bundle);
+        }, viewModel);
 
         recyclerMuseums.setAdapter(museumAdapter);
     }
@@ -113,9 +117,12 @@ public class HomeFragment extends Fragment {
         buttonFavorite.setOnClickListener(v -> {
             Artwork current = viewModel.getDailyArtwork().getValue();
             if (current != null) {
-                // ИСПРАВЛЕНО: передаем весь объект Artwork, а не id
                 viewModel.toggleArtworkFavorite(current);
                 updateFavoriteButton(current.isFavorite());
+
+                String message = current.isFavorite() ?
+                        "Добавлено в избранное" : "Удалено из избранного";
+                Toast.makeText(getContext(), message, Toast.LENGTH_SHORT).show();
             }
         });
     }

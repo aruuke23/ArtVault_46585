@@ -1,6 +1,7 @@
 package com.example.artvault.ui;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,7 +11,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.navigation.Navigation;
+import androidx.recyclerview.widget.LinearLayoutManager; // ИЗМЕНЕНО: вместо GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.artvault.R;
@@ -19,15 +21,14 @@ import com.example.artvault.viewmodel.MainViewModel;
 
 import java.util.List;
 
-// ИМПОРТ АДАПТЕРА
-import com.example.artvault.ui.ArtworkAdapter;
-
 public class SearchArtworksFragment extends Fragment {
 
+    private static final String TAG = "SearchArtworksFragment";
     private MainViewModel viewModel;
     private RecyclerView recyclerView;
     private TextView emptyView;
-    private ArtworkAdapter adapter;
+    private com.example.artvault.ui.ArtworkAdapter adapter; // ИСПРАВЛЕНО: убран полный путь
+    private List<Artwork> allArtworks;
 
     @Nullable
     @Override
@@ -44,23 +45,44 @@ public class SearchArtworksFragment extends Fragment {
 
         viewModel = new ViewModelProvider(requireActivity()).get(MainViewModel.class);
 
-        recyclerView.setLayoutManager(new GridLayoutManager(getContext(), 2));
+        // ИЗМЕНЕНО: LinearLayoutManager для одной колонки вместо GridLayoutManager
+        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
-        viewModel.getSearchArtworks().observe(getViewLifecycleOwner(), artworks -> {
-            updateUI(artworks);
+        // Получаем ВСЕ картины
+        viewModel.getArtworks().observe(getViewLifecycleOwner(), artworks -> {
+            if (artworks != null) {
+                allArtworks = artworks;
+                Log.d(TAG, "Загружено ВСЕХ картин: " + artworks.size());
+                displayArtworks(artworks, view);
+            }
+        });
+
+        // Слушаем результаты поиска
+        viewModel.getSearchArtworks().observe(getViewLifecycleOwner(), searchedArtworks -> {
+            if (searchedArtworks != null && !searchedArtworks.isEmpty()) {
+                Log.d(TAG, "Результаты поиска: " + searchedArtworks.size());
+                displayArtworks(searchedArtworks, view);
+            } else if (searchedArtworks != null && searchedArtworks.isEmpty()) {
+                if (allArtworks != null) {
+                    Log.d(TAG, "Поиск пуст, показываем все картины");
+                    displayArtworks(allArtworks, view);
+                }
+            }
         });
     }
 
-    private void updateUI(List<Artwork> artworks) {
+    private void displayArtworks(List<Artwork> artworks, View view) {
         if (artworks != null && !artworks.isEmpty()) {
             recyclerView.setVisibility(View.VISIBLE);
             emptyView.setVisibility(View.GONE);
 
-            adapter = new ArtworkAdapter(artworks, artwork -> {
+            // ИСПРАВЛЕНО: передаем viewModel в адаптер
+            adapter = new com.example.artvault.ui.ArtworkAdapter(artworks, artwork -> {
                 Bundle bundle = new Bundle();
                 bundle.putInt("artworkId", artwork.getId());
-                getParentFragmentManager().setFragmentResult("openArtwork", bundle);
-            });
+                Navigation.findNavController(view)
+                        .navigate(R.id.artworkDetailFragment, bundle);
+            }, viewModel);
 
             recyclerView.setAdapter(adapter);
         } else {

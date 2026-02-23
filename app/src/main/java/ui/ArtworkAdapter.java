@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.example.artvault.R;
 import com.example.artvault.model.Artwork;
+import com.example.artvault.viewmodel.MainViewModel;
 
 import java.util.List;
 
@@ -19,14 +20,16 @@ public class ArtworkAdapter extends RecyclerView.Adapter<ArtworkAdapter.ArtworkV
 
     private List<Artwork> artworks;
     private OnArtworkClickListener listener;
+    private MainViewModel viewModel;
 
     public interface OnArtworkClickListener {
         void onArtworkClick(Artwork artwork);
     }
 
-    public ArtworkAdapter(List<Artwork> artworks, OnArtworkClickListener listener) {
+    public ArtworkAdapter(List<Artwork> artworks, OnArtworkClickListener listener, MainViewModel viewModel) {
         this.artworks = artworks;
         this.listener = listener;
+        this.viewModel = viewModel;
     }
 
     @NonNull
@@ -40,7 +43,7 @@ public class ArtworkAdapter extends RecyclerView.Adapter<ArtworkAdapter.ArtworkV
     @Override
     public void onBindViewHolder(@NonNull ArtworkViewHolder holder, int position) {
         Artwork artwork = artworks.get(position);
-        holder.bind(artwork, listener);
+        holder.bind(artwork, listener, viewModel);
     }
 
     @Override
@@ -53,7 +56,7 @@ public class ArtworkAdapter extends RecyclerView.Adapter<ArtworkAdapter.ArtworkV
         private TextView titleText;
         private TextView artistText;
         private TextView yearText;
-        private ImageView favoriteIcon;
+        private ImageView favoriteButton;
 
         public ArtworkViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -61,10 +64,10 @@ public class ArtworkAdapter extends RecyclerView.Adapter<ArtworkAdapter.ArtworkV
             titleText = itemView.findViewById(R.id.artwork_title);
             artistText = itemView.findViewById(R.id.artwork_artist);
             yearText = itemView.findViewById(R.id.artwork_year);
-            favoriteIcon = itemView.findViewById(R.id.favorite_icon);
+            favoriteButton = itemView.findViewById(R.id.favorite_button);
         }
 
-        public void bind(Artwork artwork, OnArtworkClickListener listener) {
+        public void bind(Artwork artwork, OnArtworkClickListener listener, MainViewModel viewModel) {
             titleText.setText(artwork.getTitle());
             artistText.setText(artwork.getArtist());
             yearText.setText(String.valueOf(artwork.getYear()));
@@ -79,18 +82,31 @@ public class ArtworkAdapter extends RecyclerView.Adapter<ArtworkAdapter.ArtworkV
                         .into(artworkImage);
             }
 
-            // Иконка избранного
-            if (artwork.isFavorite()) {
-                favoriteIcon.setVisibility(View.VISIBLE);
-            } else {
-                favoriteIcon.setVisibility(View.GONE);
-            }
+            // Обновляем иконку избранного
+            updateFavoriteIcon(artwork.isFavorite());
 
+            // Обработка нажатия на кнопку избранного
+            favoriteButton.setOnClickListener(v -> {
+                if (viewModel != null) {
+                    viewModel.toggleArtworkFavorite(artwork);
+                    updateFavoriteIcon(artwork.isFavorite());
+                }
+            });
+
+            // Обработка нажатия на всю карточку
             itemView.setOnClickListener(v -> {
                 if (listener != null) {
                     listener.onArtworkClick(artwork);
                 }
             });
+        }
+
+        private void updateFavoriteIcon(boolean isFavorite) {
+            if (isFavorite) {
+                favoriteButton.setImageResource(R.drawable.ic_favorite_gold);
+            } else {
+                favoriteButton.setImageResource(R.drawable.ic_favorite_border);
+            }
         }
     }
 }

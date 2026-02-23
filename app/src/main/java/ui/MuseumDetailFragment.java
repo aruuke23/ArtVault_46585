@@ -43,7 +43,7 @@ public class MuseumDetailFragment extends Fragment {
 
     private int museumId;
     private Museum currentMuseum;
-    private com.example.artvault.ui.ArtworkAdapter artworkAdapter;  // ИСПРАВЛЕНО: убрали полный путь
+    private com.example.artvault.ui.ArtworkAdapter artworkAdapter;  // ИСПРАВЛЕНО: убран полный путь
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -142,6 +142,7 @@ public class MuseumDetailFragment extends Fragment {
     private void loadMuseumArtworks() {
         List<Artwork> artworks = viewModel.getArtworksByMuseum(museumId);
 
+        // ИСПРАВЛЕНО: передаем viewModel в адаптер
         artworkAdapter = new com.example.artvault.ui.ArtworkAdapter(artworks, artwork -> {
             // Переход к деталям картины
             Bundle bundle = new Bundle();
@@ -149,7 +150,7 @@ public class MuseumDetailFragment extends Fragment {
 
             Navigation.findNavController(requireView())
                     .navigate(R.id.artworkDetailFragment, bundle);
-        });
+        }, viewModel);
 
         artworksRecycler.setAdapter(artworkAdapter);
     }

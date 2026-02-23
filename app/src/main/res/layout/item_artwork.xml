@@ -1,71 +1,99 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="140dp"
-    android:layout_height="180dp"
-    android:layout_marginEnd="12dp"
-    app:cardCornerRadius="12dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    app:cardCornerRadius="16dp"
     app:cardElevation="4dp"
-    app:cardBackgroundColor="#1A1A1A">
+    app:cardBackgroundColor="#1A1A1A"
+    app:cardUseCompatPadding="true">
 
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="wrap_content"
+        android:padding="16dp">
 
+        <!-- Изображение картины (слева) -->
         <ImageView
             android:id="@+id/artwork_image"
-            android:layout_width="match_parent"
+            android:layout_width="100dp"
             android:layout_height="100dp"
             android:scaleType="centerCrop"
-            android:src="@drawable/ic_launcher_background"/>
+            android:src="@drawable/ic_launcher_background"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/gold_border_small"/>
 
-        <ImageView
-            android:id="@+id/favorite_icon"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@drawable/ic_favorite_gold"
-            android:layout_margin="8dp"
-            android:layout_alignParentTop="true"
-            android:layout_alignParentEnd="true"
-            android:visibility="gone"/>
-
+        <!-- Информация о картине (посередине) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/artwork_image"
+            android:layout_toEndOf="@id/artwork_image"
+            android:layout_toStartOf="@id/favorite_button"
             android:orientation="vertical"
-            android:padding="8dp">
+            android:layout_centerVertical="true">
 
             <TextView
                 android:id="@+id/artwork_title"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Звёздная ночь"
                 android:textColor="#FFD700"
-                android:textSize="14sp"
+                android:textSize="18sp"
                 android:textStyle="bold"
                 android:maxLines="1"
                 android:ellipsize="end"/>
 
             <TextView
                 android:id="@+id/artwork_artist"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Ван Гог"
-                android:textColor="#CCCCCC"
-                android:textSize="11sp"
-                android:maxLines="1"/>
+                android:text="Винсент ван Гог"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:layout_marginTop="4dp"
+                android:maxLines="1"
+                android:ellipsize="end"/>
 
             <TextView
                 android:id="@+id/artwork_year"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="1889"
-                android:textColor="#999999"
-                android:textSize="10sp"
-                android:maxLines="1"/>
+                android:textColor="#CCCCCC"
+                android:textSize="12sp"
+                android:layout_marginTop="2dp"/>
+
+            <TextView
+                android:id="@+id/artwork_style"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Постимпрессионизм"
+                android:textColor="#FFD700"
+                android:textSize="11sp"
+                android:background="#332200"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="2dp"
+                android:layout_marginTop="6dp"
+                android:visibility="gone"/>
 
         </LinearLayout>
+
+        <!-- Кнопка избранного (справа) -->
+        <ImageView
+            android:id="@+id/favorite_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_favorite_border"
+            android:padding="12dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:tint="#FFD700"/>
 
     </RelativeLayout>
 
