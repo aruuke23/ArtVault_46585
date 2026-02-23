@@ -1,7 +1,6 @@
 package com.example.artvault.model;
 
 public class Museum {
-
     private int id;
     private String name;
     private String city;
@@ -12,86 +11,38 @@ public class Museum {
     private int foundedYear;
     private String emoji;
     private boolean isFavorite;
+    private String museumImageUrl;  // СВОЕ изображение для музея
 
-    // --- Getters & Setters ---
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
 
-    public int getId() {
-        return id;
-    }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 
-    public void setId(int id) {
-        this.id = id;
-    }
+    public String getCity() { return city; }
+    public void setCity(String city) { this.city = city; }
 
-    public String getName() {
-        return name;
-    }
+    public String getCountry() { return country; }
+    public void setCountry(String country) { this.country = country; }
 
-    public void setName(String name) {
-        this.name = name;
-    }
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
 
-    public String getCity() {
-        return city;
-    }
+    public int getArtworksCount() { return artworksCount; }
+    public void setArtworksCount(int artworksCount) { this.artworksCount = artworksCount; }
 
-    public void setCity(String city) {
-        this.city = city;
-    }
+    public int getVisitorsYear() { return visitorsYear; }
+    public void setVisitorsYear(int visitorsYear) { this.visitorsYear = visitorsYear; }
 
-    public String getCountry() {
-        return country;
-    }
+    public int getFoundedYear() { return foundedYear; }
+    public void setFoundedYear(int foundedYear) { this.foundedYear = foundedYear; }
 
-    public void setCountry(String country) {
-        this.country = country;
-    }
+    public String getEmoji() { return emoji; }
+    public void setEmoji(String emoji) { this.emoji = emoji; }
 
-    public String getDescription() {
-        return description;
-    }
+    public boolean isFavorite() { return isFavorite; }
+    public void setFavorite(boolean favorite) { isFavorite = favorite; }
 
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public int getArtworksCount() {
-        return artworksCount;
-    }
-
-    public void setArtworksCount(int artworksCount) {
-        this.artworksCount = artworksCount;
-    }
-
-    public int getVisitorsYear() {
-        return visitorsYear;
-    }
-
-    public void setVisitorsYear(int visitorsYear) {
-        this.visitorsYear = visitorsYear;
-    }
-
-    public int getFoundedYear() {
-        return foundedYear;
-    }
-
-    public void setFoundedYear(int foundedYear) {
-        this.foundedYear = foundedYear;
-    }
-
-    public String getEmoji() {
-        return emoji;
-    }
-
-    public void setEmoji(String emoji) {
-        this.emoji = emoji;
-    }
-
-    public boolean isFavorite() {
-        return isFavorite;
-    }
-
-    public void setFavorite(boolean favorite) {
-        isFavorite = favorite;
-    }
+    public String getMuseumImageUrl() { return museumImageUrl; }
+    public void setMuseumImageUrl(String museumImageUrl) { this.museumImageUrl = museumImageUrl; }
 }

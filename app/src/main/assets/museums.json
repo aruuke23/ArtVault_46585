@@ -9,7 +9,8 @@
       "artworksCount": 38000,
       "visitorsYear": 9000000,
       "foundedYear": 1793,
-      "emoji": "🏛️"
+      "emoji": "🏛️",
+      "museumImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg"
     },
     {
       "id": 2,
@@ -20,7 +21,8 @@
       "artworksCount": 3000000,
       "visitorsYear": 5000000,
       "foundedYear": 1764,
-      "emoji": "🏰"
+      "emoji": "🏰",
+      "museumImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Borovikovsky_Lopukhina.jpg"
     },
     {
       "id": 3,
@@ -31,7 +33,8 @@
       "artworksCount": 200000,
       "visitorsYear": 3000000,
       "foundedYear": 1929,
-      "emoji": "🗽"
+      "emoji": "🗽",
+      "museumImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
     },
     {
       "id": 4,
@@ -42,7 +45,8 @@
       "artworksCount": 8200,
       "visitorsYear": 3000000,
       "foundedYear": 1819,
-      "emoji": "🇪🇸"
+      "emoji": "🇪🇸",
+      "museumImageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Las_Meninas_01.jpg"
     },
     {
       "id": 5,
@@ -53,7 +57,68 @@
       "artworksCount": 70000,
       "visitorsYear": 5800000,
       "foundedYear": 2000,
-      "emoji": "🎨"
+      "emoji": "🎨",
+      "museumImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Claude_Monet%2C_The_Water_Lilies%2C_1916-19.jpg"
+    },
+    {
+      "id": 6,
+      "name": "Уффици",
+      "city": "Флоренция",
+      "country": "Италия",
+      "description": "Знаменитая галерея с шедеврами Возрождения. Боттичелли, Леонардо, Рафаэль.",
+      "artworksCount": 2000,
+      "visitorsYear": 4000000,
+      "foundedYear": 1581,
+      "emoji": "🇮🇹",
+      "museumImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg"
+    },
+    {
+      "id": 7,
+      "name": "Метрополитен-музей",
+      "city": "Нью-Йорк",
+      "country": "США",
+      "description": "Крупнейший художественный музей США. Более 2 миллионов произведений.",
+      "artworksCount": 2000000,
+      "visitorsYear": 7000000,
+      "foundedYear": 1870,
+      "emoji": "🏛️",
+      "museumImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg"
+    },
+    {
+      "id": 8,
+      "name": "Музей Ватикана",
+      "city": "Ватикан",
+      "country": "Ватикан",
+      "description": "Сикстинская капелла с фресками Микеланджело.",
+      "artworksCount": 70000,
+      "visitorsYear": 6000000,
+      "foundedYear": 1506,
+      "emoji": "⛪",
+      "museumImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg"
+    },
+    {
+      "id": 9,
+      "name": "Национальный музей Токио",
+      "city": "Токио",
+      "country": "Япония",
+      "description": "Старейший и крупнейший музей Японии.",
+      "artworksCount": 110000,
+      "visitorsYear": 2500000,
+      "foundedYear": 1872,
+      "emoji": "🎌",
+      "museumImageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/National_Tokyo_ Museum.jpg"
+    },
+    {
+      "id": 10,
+      "name": "Египетский музей",
+      "city": "Каир",
+      "country": "Египет",
+      "description": "Сокровища гробницы Тутанхамона и мумии фараонов.",
+      "artworksCount": 150000,
+      "visitorsYear": 1500000,
+      "foundedYear": 1902,
+      "emoji": "🔺",
+      "museumImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Tutankhamun_mask.jpg"
     }
   ]
 }

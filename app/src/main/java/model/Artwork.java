@@ -13,6 +13,7 @@ public class Artwork {
     private int museumId;
     private boolean isDailyArt;
     private boolean isFavorite;
+    private String imageUrl;  // СВОЕ изображение для картины дня
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
@@ -49,4 +50,7 @@ public class Artwork {
 
     public boolean isFavorite() { return isFavorite; }
     public void setFavorite(boolean f) { this.isFavorite = f; }
+
+    public String getImageUrl() { return imageUrl; }
+    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
 }

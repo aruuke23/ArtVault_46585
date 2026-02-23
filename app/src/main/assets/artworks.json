@@ -1,88 +1,32 @@
-{
-  "artworks": [
-    {
-      "id": 1,
-      "title": "Звёздная ночь",
-      "artist": "Винсент ван Гог",
-      "year": 1889,
-      "technique": "Масло, холст",
-      "dimensions": "73.7 x 92.1 см",
-      "style": "Постимпрессионизм",
-      "description": "Одна из самых известных картин мира. Ночное небо над деревней.",
-      "emoji": "🌠",
-      "museumId": 3,
-      "isDailyArt": true,
-      "isFavorite": false
-    },
-    {
-      "id": 2,
-      "title": "Мона Лиза",
-      "artist": "Леонардо да Винчи",
-      "year": 1503,
-      "technique": "Масло, тополь",
-      "dimensions": "77 x 53 см",
-      "style": "Высокое Возрождение",
-      "description": "Самый известный портрет в истории. Загадочная улыбка Моны Лизы.",
-      "emoji": "👩",
-      "museumId": 1,
-      "isDailyArt": false,
-      "isFavorite": false
-    },
-    {
-      "id": 3,
-      "title": "Крик",
-      "artist": "Эдвард Мунк",
-      "year": 1893,
-      "technique": "Масло, темпера",
-      "dimensions": "91 x 73.5 см",
-      "style": "Экспрессионизм",
-      "description": "Икона экспрессионизма. Фигура на фоне кроваво-красного неба.",
-      "emoji": "😱",
-      "museumId": 5,
-      "isDailyArt": false,
-      "isFavorite": false
-    },
-    {
-      "id": 4,
-      "title": "Кувшинки",
-      "artist": "Клод Моне",
-      "year": 1906,
-      "technique": "Масло, холст",
-      "dimensions": "89.9 x 94.1 см",
-      "style": "Импрессионизм",
-      "description": "Серия из 250 картин с садом в Живерни.",
-      "emoji": "🌸",
-      "museumId": 3,
-      "isDailyArt": false,
-      "isFavorite": false
-    },
-    {
-      "id": 5,
-      "title": "Подсолнухи",
-      "artist": "Винсент ван Гог",
-      "year": 1888,
-      "technique": "Масло, холст",
-      "dimensions": "92.1 x 73 см",
-      "style": "Постимпрессионизм",
-      "description": "Серия из семи картин. Символ надежды в творчестве Ван Гога.",
-      "emoji": "🌻",
-      "museumId": 5,
-      "isDailyArt": false,
-      "isFavorite": false
-    },
-    {
-      "id": 6,
-      "title": "Герника",
-      "artist": "Пабло Пикассо",
-      "year": 1937,
-      "technique": "Масло, холст",
-      "dimensions": "349 x 776 см",
-      "style": "Кубизм",
-      "description": "Монументальная картина-протест. Антивоенный символ XX века.",
-      "emoji": "🕊️",
-      "museumId": 4,
-      "isDailyArt": false,
-      "isFavorite": false
-    }
-  ]
-}
+[
+  {
+    "id": 1,
+    "title": "Звёздная ночь",
+    "artist": "Винсент ван Гог",
+    "year": 1889,
+    "technique": "Масло, холст",
+    "dimensions": "73.7 x 92.1 см",
+    "style": "Постимпрессионизм",
+    "description": "Одна из самых известных картин мира. Винсент ван Гог написал «Звёздную ночь» в 1889 году, находясь в приюте Сен-Поль-де-Музоль. На картине изображён вид из окна его комнаты. Ван Гог передал ночное небо с яркими звёздами и луной, используя характерную для него экспрессивную технику мазков. Это одна из самых узнаваемых картин в истории западного искусства.",
+    "emoji": "🌠",
+    "museumId": 3,
+    "isDailyArt": true,
+    "isFavorite": false,
+    "imageUrl": "https://www.hse.ru/data/2022/11/18/1726815310/Zvezdnaya%20noch.jpg"
+  },
+  {
+    "id": 2,
+    "title": "Мона Лиза",
+    "artist": "Леонардо да Винчи",
+    "year": 1503,
+    "technique": "Масло, доска",
+    "dimensions": "77 x 53 см",
+    "style": "Ренессанс",
+    "description": "Портрет Лизы Герардини, супруги Франческо дель Джокондо. Самая известная и загадочная картина в мире, известная своей улыбкой и техникой сфумато.",
+    "emoji": "🎭",
+    "museumId": 1,
+    "isDailyArt": false,
+    "isFavorite": false,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg"
+  }
+]

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="160dp"
+    android:layout_height="220dp"
+    android:layout_marginEnd="12dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="4dp"
+    app:cardBackgroundColor="#1A1A1A">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Золотая рамка для избранного -->
+        <View
+            android:id="@+id/gold_border"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/gold_border"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <!-- СВОЕ изображение музея -->
+            <ImageView
+                android:id="@+id/image_museum_artwork"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_launcher_background"
+                android:visibility="visible" />
+
+            <!-- Эмодзи (запасной вариант) -->
+            <TextView
+                android:id="@+id/text_museum_emoji"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:gravity="center"
+                android:textSize="48sp"
+                android:background="#333333"
+                android:visibility="gone" />
+
+            <!-- Информация о музее -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+                <TextView
+                    android:id="@+id/text_museum_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="MoMA"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFD700"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <TextView
+                    android:id="@+id/text_museum_city"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Нью-Йорк, США"
+                    android:textSize="11sp"
+                    android:textColor="#CCCCCC"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <TextView
+                    android:id="@+id/text_museum_artworks"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="200 тыс произведений"
+                    android:textSize="10sp"
+                    android:textColor="#999999"
+                    android:maxLines="1" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+</androidx.cardview.widget.CardView>
