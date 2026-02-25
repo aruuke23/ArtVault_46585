@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "emoji": "🌌",
+    "tag": "Живопись",
+    "title": "Звёздная ночь",
+    "fact": "Ван Гог написал её в психиатрической лечебнице. Он видел это небо из окна своей палаты — за год до гибели.",
+    "imageUrl": "https://www.hse.ru/data/2022/11/18/1726815310/Zvezdnaya%20noch.jpg"
+  },
+  {
+    "id": 2,
+    "emoji": "🏛️",
+    "tag": "Музей",
+    "title": "Лувр",
+    "fact": "В Лувре хранится ~380 000 произведений, но выставлено лишь 35 000. Чтобы осмотреть всё — нужно около 9 месяцев.",
+    "imageUrl": "https://cdn.radiosputnik.ru/images/07e4/02/13/1564963373_0:83:1600:983_1920x0_80_0_0_83da3eeca038b86e25eca194951072af.jpg"
+  },
+  {
+    "id": 3,
+    "emoji": "🎭",
+    "tag": "Живопись",
+    "title": "Мона Лиза",
+    "fact": "Картина была украдена в 1911 году и пропадала два года — пока вор не попытался продать её антиквару во Флоренции.",
+    "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSa1liNEEH8PBouO89Zhm5E8c_NKMKRGppFPQ&s"
+  },
+  {
+    "id": 4,
+    "emoji": "🐱",
+    "tag": "Музей",
+    "title": "Эрмитаж",
+    "fact": "В Эрмитаже официально живут около 70 котов. Они охраняют коллекцию от грызунов ещё с XVIII века — по указу Петра I.",
+    "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdcJBLvgvxR_KGEwviHeXTfJgFF_-NCFKOIA&s"
+  },
+  {
+    "id": 5,
+    "emoji": "😱",
+    "tag": "Живопись",
+    "title": "Крик",
+    "fact": "Мунк создал 4 версии «Крика». Его вдохновила кроваво-красная полоса заката во время прогулки над фьордом.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f4/The_Scream.jpg"
+  },
+  {
+    "id": 6,
+    "emoji": "💎",
+    "tag": "Живопись",
+    "title": "Девушка с серёжкой",
+    "fact": "Личность девушки на картине Вермеера до сих пор неизвестна. Исследователи спорят об этом уже более 350 лет.",
+    "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1fXxkohYB94dWgI7k9yNoDj0zvn6KgTNZcg&s"
+  },
+  {
+    "id": 7,
+    "emoji": "🗽",
+    "tag": "Музей",
+    "title": "МоМА, Нью-Йорк",
+    "fact": "МоМА был основан в 1929 году тремя женщинами-меценатками. Сейчас в коллекции более 200 000 произведений.",
+    "imageUrl": "https://i.archi.ru/i/891.jpg"
+  },
+  {
+    "id": 8,
+    "emoji": "⏰",
+    "tag": "Живопись",
+    "title": "Постоянство памяти",
+    "fact": "Дали написал «Тающие часы» всего за три часа. Идею подсказал плавящийся на солнце кусок камамбера.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/ru/d/dd/The_Persistence_of_Memory.jpg"
+  },
+  {
+    "id": 9,
+    "emoji": "⚡",
+    "tag": "Живопись",
+    "title": "Герника",
+    "fact": "Пикассо запрещал возвращать «Гернику» в Испанию при режиме Франко. Картина вернулась на родину лишь в 1981 году.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/ru/7/74/PicassoGuernica.jpg"
+  },
+  {
+    "id": 10,
+    "emoji": "⬛",
+    "tag": "Живопись",
+    "title": "Чёрный квадрат",
+    "fact": "Малевич выставил «Чёрный квадрат» в красном углу зала — там, где обычно вешают иконы. Это был намеренный вызов.",
+    "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFzIN4jD_GgPeADbegCvLAFFFJtZ-s3Vu-iw&s"
+  },
+  {
+    "id": 11,
+    "emoji": "💛",
+    "tag": "Живопись",
+    "title": "Поцелуй Климта",
+    "fact": "Климт использовал настоящее сусальное золото. «Поцелуй» так и не покинул Австрию — государство выкупило его сразу после выставки.",
+    "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT29kdafmY-sW8md33Qu023N-0VZsa24CC_Fg&s"
+  },
+  {
+    "id": 12,
+    "emoji": "⛪",
+    "tag": "Музей",
+    "title": "Музей Ватикана",
+    "fact": "Сикстинскую капеллу Микеланджело расписывал лёжа на спине четыре года. После этого у него надолго испортилось зрение.",
+    "imageUrl": "https://static.tildacdn.com/tild6565-3362-4633-b665-376334646166/2.jpg"
+  }
+]

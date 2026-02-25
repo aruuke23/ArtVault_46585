@@ -13,7 +13,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.navigation.Navigation; // ДОБАВЛЕНО для навигации
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -21,7 +21,9 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.example.artvault.R;
 import com.example.artvault.model.Artwork;
+import com.example.artvault.model.FactItem;
 import com.example.artvault.model.Museum;
+import com.example.artvault.repository.FactsRepository;
 import com.example.artvault.viewmodel.MainViewModel;
 
 import java.util.List;
@@ -30,17 +32,16 @@ public class HomeFragment extends Fragment {
 
     private MainViewModel viewModel;
 
+    // Картина дня
     private ImageView imageArtwork;
-    private TextView textEmoji;
-    private TextView textTitle;
-    private TextView textArtistYear;
-    private TextView textStyle;
-    private TextView textTechnique;
-    private TextView textDescription;
-    private TextView textMuseumInfo;
-    private Button buttonFavorite;
+    private TextView  textEmoji, textTitle, textArtistYear;
+    private TextView  textStyle, textTechnique, textDescription, textMuseumInfo;
+    private Button    buttonFavorite;
+
+    // Секции
     private RecyclerView recyclerMuseums;
-    private com.example.artvault.ui.MuseumAdapter museumAdapter; // ИСПРАВЛЕНО: убран полный путь
+    private RecyclerView recyclerArtworks;
+    private RecyclerView recyclerFacts;
 
     @Nullable
     @Override
@@ -56,61 +57,97 @@ public class HomeFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         initViews(view);
-
-        LinearLayoutManager layoutManager = new LinearLayoutManager(requireContext(),
-                LinearLayoutManager.HORIZONTAL, false);
-        recyclerMuseums.setLayoutManager(layoutManager);
+        setupRecyclers();
 
         viewModel = new ViewModelProvider(requireActivity()).get(MainViewModel.class);
         setupObservers();
         setupClickListeners();
+        setupFacts();
     }
 
     private void initViews(View view) {
-        imageArtwork = view.findViewById(R.id.image_artwork);
-        textEmoji = view.findViewById(R.id.text_emoji);
-        textTitle = view.findViewById(R.id.text_title);
-        textArtistYear = view.findViewById(R.id.text_artist_year);
-        textStyle = view.findViewById(R.id.text_style);
-        textTechnique = view.findViewById(R.id.text_technique);
+        imageArtwork    = view.findViewById(R.id.image_artwork);
+        textEmoji       = view.findViewById(R.id.text_emoji);
+        textTitle       = view.findViewById(R.id.text_title);
+        textArtistYear  = view.findViewById(R.id.text_artist_year);
+        textStyle       = view.findViewById(R.id.text_style);
+        textTechnique   = view.findViewById(R.id.text_technique);
         textDescription = view.findViewById(R.id.text_description);
-        textMuseumInfo = view.findViewById(R.id.text_museum_info);
-        buttonFavorite = view.findViewById(R.id.button_favorite);
+        textMuseumInfo  = view.findViewById(R.id.text_museum_info);
+        buttonFavorite  = view.findViewById(R.id.button_favorite);
         recyclerMuseums = view.findViewById(R.id.recycler_museums);
+        recyclerArtworks= view.findViewById(R.id.recycler_artworks);
+        recyclerFacts   = view.findViewById(R.id.recycler_facts);
+    }
+
+    private void setupRecyclers() {
+        // Музеи — горизонтальный, пары по 2 строки
+        recyclerMuseums.setLayoutManager(
+                new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
+
+        // Картины — горизонтальный, пары по 2 строки
+        recyclerArtworks.setLayoutManager(
+                new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
+
+        // Факты — горизонтальный, одна строка
+        recyclerFacts.setLayoutManager(
+                new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
     }
 
     private void setupObservers() {
+        // Картина дня
         viewModel.getDailyArtwork().observe(getViewLifecycleOwner(), artwork -> {
             if (artwork != null) {
                 displayArtwork(artwork);
-
                 Museum museum = viewModel.getMuseumById(artwork.getMuseumId());
-                if (museum != null) {
-                    displayMuseum(museum);
-                }
+                if (museum != null) displayMuseum(museum);
             }
         });
 
+        // Список музеев → адаптер с парами
         viewModel.getMuseums().observe(getViewLifecycleOwner(), museums -> {
             if (museums != null && !museums.isEmpty()) {
-                setupMuseumsRecycler(museums);
+                setupMuseumsGrid(museums);
+            }
+        });
+
+        // Список картин → адаптер с парами
+        viewModel.getArtworks().observe(getViewLifecycleOwner(), artworks -> {
+            if (artworks != null && !artworks.isEmpty()) {
+                setupArtworksGrid(artworks);
             }
         });
     }
 
-    private void setupMuseumsRecycler(List<Museum> museums) {
-        List<Museum> topMuseums = museums.size() > 10 ? museums.subList(0, 10) : museums;
-
-        // ИСПРАВЛЕНО: передаем viewModel в адаптер
-        museumAdapter = new com.example.artvault.ui.MuseumAdapter(topMuseums, museum -> {
-            // ИСПРАВЛЕНО: переход к детальному фрагменту музея
+    // ─── Музеи: сетка 2 строки, скролл вправо ────────────────────────────
+    private void setupMuseumsGrid(List<Museum> museums) {
+        MuseumPairAdapter adapter = new MuseumPairAdapter(museums, museum -> {
             Bundle bundle = new Bundle();
             bundle.putInt("museumId", museum.getId());
             Navigation.findNavController(requireView())
                     .navigate(R.id.museumDetailFragment, bundle);
-        }, viewModel);
+        });
+        recyclerMuseums.setAdapter(adapter);
+    }
 
-        recyclerMuseums.setAdapter(museumAdapter);
+    // ─── Картины: сетка 2 строки, скролл вправо ──────────────────────────
+    private void setupArtworksGrid(List<Artwork> artworks) {
+        ArtworkPairAdapter adapter = new ArtworkPairAdapter(artworks, artwork -> {
+            // Переход к детальной странице картины (если есть)
+            Bundle bundle = new Bundle();
+            bundle.putInt("artworkId", artwork.getId());
+            Navigation.findNavController(requireView())
+                    .navigate(R.id.artworkDetailFragment, bundle);
+        });
+        recyclerArtworks.setAdapter(adapter);
+    }
+
+    // ─── Факты из assets/facts.json ──────────────────────────────────────
+    private void setupFacts() {
+        List<FactItem> facts = FactsRepository.loadFacts(requireContext());
+        if (!facts.isEmpty()) {
+            recyclerFacts.setAdapter(new FactsAdapter(facts));
+        }
     }
 
     private void setupClickListeners() {
@@ -119,10 +156,8 @@ public class HomeFragment extends Fragment {
             if (current != null) {
                 viewModel.toggleArtworkFavorite(current);
                 updateFavoriteButton(current.isFavorite());
-
-                String message = current.isFavorite() ?
-                        "Добавлено в избранное" : "Удалено из избранного";
-                Toast.makeText(getContext(), message, Toast.LENGTH_SHORT).show();
+                String msg = current.isFavorite() ? "Добавлено в избранное" : "Удалено из избранного";
+                Toast.makeText(getContext(), msg, Toast.LENGTH_SHORT).show();
             }
         });
     }
@@ -130,18 +165,10 @@ public class HomeFragment extends Fragment {
     private void displayArtwork(Artwork artwork) {
         textEmoji.setText(artwork.getEmoji());
         textTitle.setText(artwork.getTitle());
-
-        String artistYear = artwork.getArtist() + ", " + artwork.getYear();
-        textArtistYear.setText(artistYear);
-
+        textArtistYear.setText(artwork.getArtist() + ", " + artwork.getYear());
         textStyle.setText(artwork.getStyle());
-
-        String technique = artwork.getTechnique() + " • " + artwork.getDimensions();
-        textTechnique.setText(technique);
-
-        String shortDesc = shortenDescription(artwork.getDescription());
-        textDescription.setText(shortDesc);
-
+        textTechnique.setText(artwork.getTechnique() + " • " + artwork.getDimensions());
+        textDescription.setText(shortenDescription(artwork.getDescription()));
         updateFavoriteButton(artwork.isFavorite());
 
         if (artwork.getImageUrl() != null && !artwork.getImageUrl().isEmpty()) {
@@ -158,42 +185,25 @@ public class HomeFragment extends Fragment {
     }
 
     private void displayMuseum(Museum museum) {
-        String museumText = "🏛️ " + museum.getName() + ", " + museum.getCity() +
-                ", " + museum.getCountry();
-
+        String museumText = "🏛️ " + museum.getName() + ", " + museum.getCity()
+                + ", " + museum.getCountry();
         if (museum.getFoundedYear() > 0) {
             museumText += "\nОснован в " + museum.getFoundedYear() + " году";
         }
-
         textMuseumInfo.setText(museumText);
     }
 
     private void updateFavoriteButton(boolean isFavorite) {
-        if (isFavorite) {
-            buttonFavorite.setText("❤️");
-            buttonFavorite.setAlpha(1.0f);
-        } else {
-            buttonFavorite.setText("🤍");
-            buttonFavorite.setAlpha(0.5f);
-        }
+        buttonFavorite.setText(isFavorite ? "❤️" : "🤍");
+        buttonFavorite.setAlpha(isFavorite ? 1.0f : 0.5f);
     }
 
     private String shortenDescription(String description) {
-        if (description == null || description.isEmpty()) {
-            return "Описание отсутствует";
-        }
-
-        if (description.length() <= 120) {
-            return description;
-        }
-
+        if (description == null || description.isEmpty()) return "Описание отсутствует";
+        if (description.length() <= 120) return description;
         String shortened = description.substring(0, 117);
         int lastSpace = shortened.lastIndexOf(' ');
-
-        if (lastSpace > 50) {
-            shortened = shortened.substring(0, lastSpace);
-        }
-
+        if (lastSpace > 50) shortened = shortened.substring(0, lastSpace);
         return shortened + "...";
     }
 }
