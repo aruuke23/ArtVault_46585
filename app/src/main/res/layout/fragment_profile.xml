@@ -29,7 +29,7 @@
                 <ImageView
                     android:layout_width="70dp"
                     android:layout_height="70dp"
-                    android:src="@drawable/ic_launcher_background"
+                    android:src="@drawable/ic_launcher_foreground"
                     android:background="@drawable/circle_gold"
                     android:padding="2dp"/>
 
@@ -145,7 +145,7 @@
                     android:orientation="horizontal"
                     android:gravity="center">
 
-                    <!-- Достижение 1 -->
+                    <!-- Достижение 1: Коллекционер -->
                     <LinearLayout
                         android:id="@+id/achievement_1"
                         android:layout_width="0dp"
@@ -156,6 +156,7 @@
                         android:layout_marginEnd="4dp">
 
                         <ImageView
+                            android:id="@+id/achievement_1_icon"
                             android:layout_width="50dp"
                             android:layout_height="50dp"
                             android:src="@drawable/ic_favorite_gold"
@@ -171,9 +172,18 @@
                             android:gravity="center"
                             android:layout_marginTop="4dp"/>
 
+                        <TextView
+                            android:id="@+id/achievement_1_condition"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0/5"
+                            android:textColor="#FFD700"
+                            android:textSize="11sp"
+                            android:layout_marginTop="2dp"/>
+
                     </LinearLayout>
 
-                    <!-- Достижение 2 -->
+                    <!-- Достижение 2: Исследователь -->
                     <LinearLayout
                         android:id="@+id/achievement_2"
                         android:layout_width="0dp"
@@ -185,6 +195,7 @@
                         android:layout_marginStart="4dp">
 
                         <ImageView
+                            android:id="@+id/achievement_2_icon"
                             android:layout_width="50dp"
                             android:layout_height="50dp"
                             android:src="@drawable/ic_museums"
@@ -200,9 +211,18 @@
                             android:gravity="center"
                             android:layout_marginTop="4dp"/>
 
+                        <TextView
+                            android:id="@+id/achievement_2_condition"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0/5"
+                            android:textColor="#FFD700"
+                            android:textSize="11sp"
+                            android:layout_marginTop="2dp"/>
+
                     </LinearLayout>
 
-                    <!-- Достижение 3 -->
+                    <!-- Достижение 3: Знаток -->
                     <LinearLayout
                         android:id="@+id/achievement_3"
                         android:layout_width="0dp"
@@ -213,6 +233,7 @@
                         android:layout_marginStart="4dp">
 
                         <ImageView
+                            android:id="@+id/achievement_3_icon"
                             android:layout_width="50dp"
                             android:layout_height="50dp"
                             android:src="@drawable/ic_artists"
@@ -228,7 +249,60 @@
                             android:gravity="center"
                             android:layout_marginTop="4dp"/>
 
+                        <TextView
+                            android:id="@+id/achievement_3_condition"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0/5"
+                            android:textColor="#FFD700"
+                            android:textSize="11sp"
+                            android:layout_marginTop="2dp"/>
+
                     </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- ДОБАВЛЕНО: Условия для получения достижений -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="20dp"
+                    android:padding="12dp"
+                    android:background="#2A2A2A"
+                    android:gravity="center">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Условия для получения достижений:"
+                        android:textColor="#FFD700"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="8dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Коллекционер — нужно добавить 5 картин в избранное"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp"
+                        android:layout_marginBottom="4dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Исследователь — нужно добавить 5 музеев в избранное"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp"
+                        android:layout_marginBottom="4dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Знаток — нужно добавить 5 художников в избранное"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp"/>
 
                 </LinearLayout>
 

@@ -38,6 +38,11 @@ public class MainViewModel extends AndroidViewModel {
     private final MutableLiveData<List<Museum>> searchMuseumsLive = new MutableLiveData<>();
     private final MutableLiveData<List<Artist>> searchArtistsLive = new MutableLiveData<>();
 
+    // Добавленные LiveData для достижений
+    private final MutableLiveData<Boolean> collectorAchievement = new MutableLiveData<>(false);
+    private final MutableLiveData<Boolean> researcherAchievement = new MutableLiveData<>(false);
+    private final MutableLiveData<Boolean> expertAchievement = new MutableLiveData<>(false);
+
     public MainViewModel(Application app) {
         super(app);
         Log.d(TAG, "MainViewModel создан");
@@ -81,6 +86,11 @@ public class MainViewModel extends AndroidViewModel {
             }
             return null;
         }
+
+        @Override
+        protected void onPostExecute(Void aVoid) {
+            checkAchievements(); // Проверяем достижения после загрузки избранного
+        }
     }
 
     // Getters
@@ -122,6 +132,19 @@ public class MainViewModel extends AndroidViewModel {
 
     public LiveData<List<Artist>> getSearchArtists() {
         return searchArtistsLive;
+    }
+
+    // Getters для достижений
+    public LiveData<Boolean> getCollectorAchievement() {
+        return collectorAchievement;
+    }
+
+    public LiveData<Boolean> getResearcherAchievement() {
+        return researcherAchievement;
+    }
+
+    public LiveData<Boolean> getExpertAchievement() {
+        return expertAchievement;
     }
 
     public Museum getMuseumById(int id) {
@@ -211,6 +234,7 @@ public class MainViewModel extends AndroidViewModel {
         protected void onPostExecute(Void aVoid) {
             loadFavorites();
             artworksLive.setValue(repo.getAllArtworks());
+            checkAchievements(); // Проверяем достижения после изменения избранного
         }
     }
 
@@ -254,6 +278,7 @@ public class MainViewModel extends AndroidViewModel {
         protected void onPostExecute(Void aVoid) {
             loadFavorites();
             museumsLive.setValue(repo.getAllMuseums());
+            checkAchievements(); // Проверяем достижения после изменения избранного
         }
     }
 
@@ -303,11 +328,44 @@ public class MainViewModel extends AndroidViewModel {
         protected void onPostExecute(Void aVoid) {
             loadFavorites();
             artistsLive.setValue(repo.getAllArtists());
+            checkAchievements(); // Проверяем достижения после изменения избранного
         }
     }
 
     public void refreshData() {
         refreshAll();
         loadFavorites();
+    }
+
+    // Метод для проверки достижений
+    private void checkAchievements() {
+        new CheckAchievementsTask().execute();
+    }
+
+    private class CheckAchievementsTask extends AsyncTask<Void, Void, Void> {
+        @Override
+        protected Void doInBackground(Void... voids) {
+            try {
+                int artworksCount = database.favoriteDao().getAllFavoriteArtworks().size();
+                int museumsCount = database.favoriteDao().getAllFavoriteMuseums().size();
+                int artistsCount = database.favoriteDao().getAllFavoriteArtists().size();
+
+                Log.d(TAG, "Проверка достижений: Картин=" + artworksCount +
+                        ", Музеев=" + museumsCount + ", Художников=" + artistsCount);
+
+                // Коллекционер: 5 картин
+                collectorAchievement.postValue(artworksCount >= 5);
+
+                // Исследователь: 5 музеев (ИЗМЕНЕНО С 3 НА 5)
+                researcherAchievement.postValue(museumsCount >= 5);
+
+                // Знаток: 5 художников (ИЗМЕНЕНО С 3 НА 5)
+                expertAchievement.postValue(artistsCount >= 5);
+
+            } catch (Exception e) {
+                Log.e(TAG, "Ошибка проверки достижений", e);
+            }
+            return null;
+        }
     }
 }
